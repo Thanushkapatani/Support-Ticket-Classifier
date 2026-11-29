@@ -1,6 +1,6 @@
 # Intelligent Support Ticket Classifier & Auto-Resolver
 
-This portfolio project builds a support-ticket triage and resolution assistant in stages. The current phase audits repeated wording and label disagreements in the uploaded workbook, exports a cleaned dataset, and compares category classifiers using grouped validation. [Project roadmap](PROJECT_ROADMAP.md)
+This portfolio project builds a support-ticket triage and resolution assistant in stages. The current phase combines category classification, explainable priority recommendations, and VADER sentiment analysis in one JSON response. [Project roadmap](PROJECT_ROADMAP.md)
 
 ## Run the current phase
 
@@ -14,10 +14,12 @@ python -m pip install -e .
 ticket-classifier explore "support tickets dataset.xlsx" --report-dir docs/results
 ticket-classifier quality "support tickets dataset.xlsx" --cleaned data/cleaned_tickets.csv --report-dir docs/optimization
 ticket-classifier train "support tickets dataset.xlsx" --model category.joblib --report-dir docs/optimization
-ticket-classifier predict --model category.joblib "My invoice shows the wrong amount"
+ticket-classifier analyze --model category.joblib --impact widespread \
+  "The service is down for all our customers."
+ticket-classifier audit-triage "support tickets dataset.xlsx"
 ```
 
-`explore` audits the workbook's columns. `quality` writes a cleaned CSV with source row references and review flags, plus template and similarity reports. `train` applies the same cleaning and grouping rules, compares models, and saves the pipeline chosen by grouped tuning. `predict` returns a category for one ticket body. Load saved models you trust in the same dependency environment used for training.
+`explore` audits the workbook's columns. `quality` writes a cleaned CSV with source row references and review flags, plus template and similarity reports. `train` applies the same cleaning and grouping rules, compares models, and saves the pipeline chosen by grouped tuning. `analyze` returns category, priority, sentiment, and human-review reasons. `predict` still returns only the category. Supply a JSON file with `--config` to adjust thresholds. Load saved models you trust in the same dependency environment used for training.
 
 The CLI also accepts a UTF-8 CSV with `text` and `category` columns for its original holdout workflow. Use the workbook commands to reproduce the grouped evaluation.
 
@@ -25,7 +27,8 @@ The CLI also accepts a UTF-8 CSV with `text` and `category` columns for its orig
 
 - The 500 workbook rows contain 174 distinct exact bodies, 44 normalized templates, and 43 validation groups. One pair shares a long phrase across two categories. Both labels were preserved and flagged for review. Exact bodies disagree on priority in 43 groups and sentiment in 45. [Quality report and charts](docs/DATA_QUALITY_AND_OPTIMIZATION.md)
 - Across four grouped outer folds, tuned logistic regression reached **50.0% accuracy and 0.468 macro F1**. The previous SVM configuration reached **47.7% and 0.438** on the same folds. The procedure that also selected a model family within each fold reached **47.7% and 0.437**. An independently collected test set is needed to validate an improvement. [Grouped model comparison](docs/optimization/model-comparison.json)
-- Priority and sentiment prediction await label review. The **60% reduction in mean time to resolution** remains a project objective. [Remaining phases](PROJECT_ROADMAP.md)
+- Identical ticket bodies receive conflicting labels across 361 priority rows and 365 sentiment rows. Priority uses intake evidence and review flags. Sentiment uses VADER's published lexicon. The workbook lacks independently reviewed references, so the audit reports coverage and label consistency. [Priority and sentiment guide](docs/PRIORITY_AND_SENTIMENT.md)
+- The **60% reduction in mean time to resolution** remains a project objective. [Remaining phases](PROJECT_ROADMAP.md)
 
 ## Build and test
 

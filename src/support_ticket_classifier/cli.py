@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from dataclasses import asdict
 from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
@@ -13,6 +14,8 @@ import joblib
 from .classifier import explore, load_tickets, predict, train_and_evaluate
 from .optimization import optimize_categories
 from .quality import prepare_quality
+from .triage import IMPACTS, AnalysisThresholds, PriorityContext, analyze_ticket
+from .triage_evaluation import audit_triage, evaluate_reviewed_priority
 from .workbook import audit_workbook, read_workbook
 
 
@@ -28,6 +31,18 @@ def _save_model(model, path: Path) -> None:
 
 def _workbook_source(path: Path) -> dict:
     return {"filename": path.name, "sha256": sha256(path.read_bytes()).hexdigest()}
+
+
+def _load_thresholds(path: Path | None) -> AnalysisThresholds:
+    if path is None:
+        return AnalysisThresholds()
+    source = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(source, dict):
+        raise ValueError("The threshold config must be a JSON object.")
+    try:
+        return AnalysisThresholds(**source)
+    except TypeError as error:
+        raise ValueError(f"Invalid threshold config: {error}") from error
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -52,10 +67,44 @@ def main(argv: list[str] | None = None) -> int:
     predict_parser.add_argument("--model", type=Path, required=True, help="Saved model path")
     predict_parser.add_argument("text", help="Ticket body")
 
+    analysis = commands.add_parser("analyze", help="Analyze category, urgency, and sentiment")
+    analysis.add_argument("--model", type=Path, required=True, help="Saved category model path")
+    analysis.add_argument("--impact", choices=IMPACTS, default="unknown")
+    analysis.add_argument("--business-blocked", action=argparse.BooleanOptionalAction, default=None)
+    analysis.add_argument("--confirmed-security-incident", action=argparse.BooleanOptionalAction, default=None)
+    analysis.add_argument("--deadline-hours", type=float)
+    analysis.add_argument("text", help="Ticket body")
+
+    triage_audit = commands.add_parser("audit-triage", help="Audit workbook labels and triage coverage")
+    triage_audit.add_argument("dataset", type=Path, help="Source ticket workbook (.xlsx)")
+
+    priority_evaluation = commands.add_parser("evaluate-priority", help="Score rules against reviewed labels")
+    priority_evaluation.add_argument("dataset", type=Path, help="Separate reviewed priority CSV")
+
+    for subparser in (analysis, triage_audit, priority_evaluation):
+        subparser.add_argument("--config", type=Path, help="JSON object overriding default thresholds")
+
     args = parser.parse_args(argv)
     try:
         if args.command == "predict":
             result = {"category": predict(joblib.load(args.model), args.text)}
+        elif args.command in {"analyze", "audit-triage", "evaluate-priority"}:
+            thresholds = _load_thresholds(args.config)
+            if args.command == "analyze":
+                context = PriorityContext(
+                    impact=args.impact,
+                    business_blocked=args.business_blocked,
+                    deadline_hours=args.deadline_hours,
+                    confirmed_security_incident=args.confirmed_security_incident,
+                )
+                result = analyze_ticket(joblib.load(args.model), args.text, context, thresholds)
+            elif args.command == "audit-triage":
+                result = audit_triage(read_workbook(args.dataset), thresholds)
+                result["source"] = _workbook_source(args.dataset)
+                result["sentiment_dependency"] = {"vaderSentiment": version("vaderSentiment")}
+            else:
+                result = evaluate_reviewed_priority(args.dataset, thresholds)
+            result["thresholds"] = asdict(thresholds)
         elif args.command == "quality":
             if args.cleaned.resolve() == args.dataset.resolve() or args.cleaned.suffix.lower() != ".csv":
                 raise ValueError("Choose a separate .csv path for the cleaned dataset.")

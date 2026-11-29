@@ -21,9 +21,14 @@ _TOKEN = re.compile(r"(?u)\b\w+\b")
 
 def clean_text(text: str) -> str:
     """Normalize ticket text and remove HTML tags and URLs."""
+    return strip_markup_and_urls(text).lower()
+
+
+def strip_markup_and_urls(text: str) -> str:
+    """Remove markup and URLs while preserving capitalization and punctuation."""
     text = _TAG.sub(" ", html.unescape(text))
     text = _URL.sub(" ", text)
-    return _SPACE.sub(" ", text).strip().lower()
+    return _SPACE.sub(" ", text).strip()
 
 
 def load_tickets(path: Path) -> pd.DataFrame:

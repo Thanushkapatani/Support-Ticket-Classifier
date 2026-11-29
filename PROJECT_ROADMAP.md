@@ -1,13 +1,13 @@
 # Project roadmap
 
-The portfolio project will progress through one pull request per phase. Each PR should include reproduction steps, tests, and an explanation of what changed and how it was evaluated.
+PR #1 contains the category baseline, dataset quality work, and unified triage phases. Subsequent phases should include reproduction steps, tests, and an explanation of how the change was evaluated.
 
 | Phase | Pull request scope | Evidence before advancing |
 | --- | --- | --- |
 | 1. Category baseline | Audit the uploaded workbook, compare TF-IDF models with duplicate-aware evaluation, and save a model for individual CLI analysis. | PR #1 contains the measured results, confusion matrix, and caveats. |
 | 2. Data quality and model optimization | Export traceable cleaned records and label-review flags, screen all template pairs, and tune category models with grouped validation. | PR #1 contains the grouped comparison, data recommendation, and independent-test limitation. |
-| 3. Priority prediction | Review how Critical, High, Medium, and Low are assigned. Test intake-time fields such as product area, verified SLA or impact signals when available, and ticket text. Compare against a simple triage rule. | Document label provenance and conflicting examples. Evaluate with duplicate-aware folds and report Critical recall, macro F1, and cases that need manual triage. |
-| 4. Sentiment analysis | Define a reviewed tone taxonomy and decide how to represent urgency separately. Collect distinct, labeled examples, with attention to the rare Positive class. Benchmark only once the labels are reviewable. | Publish the annotation guide, disagreement analysis, class support, and per-class metrics. |
+| 3. Priority recommendation | Audit competing priority labels and implement four explainable urgency levels using ticket text and optional verified intake context. | PR #1 includes rules, review flags, and an evaluator for independently reviewed records. Subsequent validation should measure critical recall, macro F1, and review volume. |
+| 4. Sentiment and unified analysis | Add VADER tone scores and combine category, priority, and sentiment into one configurable JSON output. | PR #1 includes the pipeline and workbook audit. Collect a separate tone-labeled set and publish class support, agreement, and per-class metrics. |
 | 5. LLM resolution suggestions and routing | Generate editable drafts grounded in approved help articles or reviewed historical notes. Recommend queues through an explicit category-to-queue mapping with a manual fallback. | Review grounding, actionable steps, and privacy on held-out cases. Test failure modes, uncertain categories, unsupported requests, and manual approval flows. |
 | 6. FastAPI service | Expose individual analysis and a bounded CSV/XLSX batch endpoint with input validation and per-row errors. Load versioned model artifacts and include a health endpoint. | Verify request schemas, inference parity with the CLI, batch limits, empty inputs, and provider failure handling. |
 | 7. Streamlit interface | Add a single-ticket form, bulk file upload and export, an analytics dashboard, and model performance views with data and model version labels. | Test the individual and batch flows, chart totals, empty states, and how users review suggestions before acting. |

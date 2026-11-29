@@ -1,0 +1,110 @@
+{
+  "workbook_rows": 500,
+  "usable_text_rows": 500,
+  "historical_labels": {
+    "Priority": {
+      "row_counts": {
+        "Critical": 97,
+        "High": 150,
+        "Low": 85,
+        "Medium": 168
+      },
+      "usable_labeled_rows": 500,
+      "distinct_templates_per_label": {
+        "Critical": 29,
+        "High": 40,
+        "Low": 32,
+        "Medium": 44
+      },
+      "exact_body_label_conflicts": {
+        "groups": 43,
+        "rows": 361
+      },
+      "template_label_conflicts": {
+        "groups": 44,
+        "rows": 500
+      }
+    },
+    "Sentiment": {
+      "row_counts": {
+        "Frustrated": 92,
+        "Negative": 160,
+        "Neutral": 88,
+        "Positive": 16,
+        "Urgent": 144
+      },
+      "usable_labeled_rows": 500,
+      "distinct_templates_per_label": {
+        "Frustrated": 29,
+        "Negative": 44,
+        "Neutral": 35,
+        "Positive": 15,
+        "Urgent": 39
+      },
+      "exact_body_label_conflicts": {
+        "groups": 45,
+        "rows": 365
+      },
+      "template_label_conflicts": {
+        "groups": 44,
+        "rows": 500
+      }
+    }
+  },
+  "priority_label_agreement_upper_bound": {
+    "note": "Optimistic corpus agreement using the majority label for each input. This describes label consistency on the observed rows.",
+    "identical_raw_body": {
+      "rows": 500,
+      "maximum_agreeing_rows": 322,
+      "maximum_agreement_fraction": 0.644
+    },
+    "identical_normalized_body": {
+      "rows": 500,
+      "maximum_agreeing_rows": 251,
+      "maximum_agreement_fraction": 0.502
+    }
+  },
+  "priority_exact_body_label_consistency": {
+    "single_record_bodies": 124,
+    "repeated_bodies_with_one_nonmissing_label": 7
+  },
+  "independent_evaluation": {
+    "performed": false,
+    "reason": "The workbook has no identifiable independently reviewed reference labels."
+  },
+  "workbook_output_distribution_without_accuracy_scoring": {
+    "priority": {
+      "low": 11,
+      "medium": 460,
+      "high": 19,
+      "critical": 10
+    },
+    "sentiment": {
+      "negative": 171,
+      "neutral": 153,
+      "positive": 176
+    },
+    "human_review_rows_by_component": {
+      "priority": 484,
+      "sentiment": 0
+    }
+  },
+  "source": {
+    "filename": "support tickets dataset.xlsx",
+    "sha256": "52f7170f3fd8f0c05c16a20a5d9322843078a5d48e779b0d527776c51569cb4c"
+  },
+  "sentiment_dependency": {
+    "vaderSentiment": "3.3.2"
+  },
+  "thresholds": {
+    "priority_medium": 2,
+    "priority_high": 4,
+    "priority_critical": 7,
+    "urgent_deadline_hours": 4.0,
+    "category_review_below": 0.55,
+    "sentiment_negative": -0.05,
+    "sentiment_positive": 0.05,
+    "sentiment_review_margin": 0.025,
+    "mixed_sentiment_min": 0.15
+  }
+}
