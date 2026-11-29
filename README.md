@@ -1,8 +1,20 @@
 # Intelligent Support Ticket Classifier & Auto-Resolver
 
-This portfolio project builds a support-ticket triage and resolution assistant in stages. The current phase adds grounded resolution drafts and routing recommendations to category, priority, and sentiment analysis. [Project roadmap](PROJECT_ROADMAP.md)
+This portfolio project builds a support-ticket triage and resolution assistant in stages. The FastAPI backend and Streamlit dashboard bring category, priority, sentiment, routing, and grounded resolution drafts into a single local application. [Project roadmap](PROJECT_ROADMAP.md)
 
-## Run the current phase
+## Start the dashboard on Windows
+
+From the repository root, run these commands in PowerShell.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[test]"
+.\.venv\Scripts\ticket-dashboard.exe
+```
+
+Open the [Streamlit dashboard](http://127.0.0.1:8501) or [Swagger API docs](http://127.0.0.1:8000/docs). The first launch trains the model if needed. Subsequent launches reuse it. The dashboard defaults to offline resolution. [Application guide, endpoints, and macOS/Linux startup](docs/APPLICATION.md)
+
+## Run the CLI
 
 Use Python 3.10 or newer and run the commands from the repository root. The checked-in evaluation used Python 3.12 and seed 42. The model comparison records the source workbook fingerprint, dependency versions, and exact validation groups.
 

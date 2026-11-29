@@ -52,6 +52,22 @@ def _parse_selection(content: str, matches: list[tuple[Article, float]]) -> tupl
     return article, steps, data["escalate"]
 
 
+def analyze_and_route(
+    model,
+    text: str,
+    knowledge: KnowledgeBase,
+    routing_rules: RoutingRules,
+    *,
+    context: PriorityContext = PriorityContext(),
+    thresholds: AnalysisThresholds = AnalysisThresholds(),
+    minimum_knowledge_score: float = 0.15,
+) -> tuple[dict, dict, list[tuple[Article, float]]]:
+    """Share the same review and department decisions across application entry points."""
+    analysis = analyze_ticket(model, text, context, thresholds)
+    matches = knowledge.retrieve(text, analysis["category"]["label"], minimum_knowledge_score)
+    return analysis, recommend_route(analysis, bool(matches), routing_rules), matches
+
+
 def resolve_ticket(
     model,
     text: str,
@@ -64,9 +80,10 @@ def resolve_ticket(
     provider_factory: Callable[[], LLMProvider] | None = None,
 ) -> dict:
     """Analyze, retrieve, route, and optionally select vetted text using an LLM."""
-    analysis = analyze_ticket(model, text, context, thresholds)
-    matches = knowledge.retrieve(text, analysis["category"]["label"], minimum_knowledge_score)
-    route = recommend_route(analysis, bool(matches), routing_rules)
+    analysis, route, matches = analyze_and_route(
+        model, text, knowledge, routing_rules, context=context, thresholds=thresholds,
+        minimum_knowledge_score=minimum_knowledge_score,
+    )
     refs = [article.reference(score) for article, score in matches]
     draft = {
         "status": "manual_review",
