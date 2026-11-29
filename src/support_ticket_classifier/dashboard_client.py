@@ -15,22 +15,29 @@ class ApiClient:
 
     def _request(self, method: str, path: str, **kwargs) -> dict:
         try:
-            response = requests.request(
-                method, self.base_url + path, timeout=(3, 125 if path == "/resolve" else 45),
-                allow_redirects=False, **kwargs,
-            )
+            with requests.Session() as session:
+                session.trust_env = False
+                response = session.request(
+                    method, self.base_url + path, timeout=(3, 125 if path == "/resolve" else 45),
+                    allow_redirects=False, **kwargs,
+                )
         except requests.RequestException as error:
             raise DashboardError("The dashboard could not reach the API. Check that the backend is running.") from error
         try:
             data = response.json()
         except ValueError as error:
             raise DashboardError("The API returned an unreadable response.") from error
+        if not isinstance(data, dict):
+            raise DashboardError("The API returned an unreadable response.")
         if path == "/health" and response.status_code == 503 and "model_loaded" in data:
             return data
         if not 200 <= response.status_code < 300:
             detail = data.get("detail")
             if isinstance(detail, list):
-                detail = "; ".join(item.get("message", "") for item in detail)
+                detail = " ".join(
+                    item["message"] for item in detail
+                    if isinstance(item, dict) and isinstance(item.get("message"), str)
+                )
             raise DashboardError(detail if isinstance(detail, str) else "The API could not complete the request.")
         return data
 
@@ -86,6 +93,8 @@ def batch_records(batch: dict) -> list[dict]:
 
 def safe_spreadsheet_value(value):
     """Keep uploaded IDs and other strings literal in spreadsheet exports."""
-    if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
+    if isinstance(value, str) and (
+        value.startswith(("\t", "\r", "\n")) or value.lstrip().startswith(("=", "+", "-", "@"))
+    ):
         return "'" + value
     return value

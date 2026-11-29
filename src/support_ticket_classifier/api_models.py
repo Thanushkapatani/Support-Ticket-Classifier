@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
 
 from .classifier import clean_text
 
@@ -215,3 +215,17 @@ class MetricsResponse(BaseModel):
     independent_test: IndependentTest
     source_workbook: str
     dataset_quality: DatasetQuality
+
+
+    @model_validator(mode="after")
+    def validate_benchmark_dimensions(self):
+        labels = set(self.categories)
+        size = len(self.categories)
+        if not size or size != len(labels) or self.selected_model not in self.models:
+            raise ValueError("The benchmark categories or selected model are inconsistent.")
+        for scores in self.models.values():
+            if set(scores.per_category) != labels or len(scores.confusion_matrix) != size:
+                raise ValueError("Benchmark scores do not match the category list.")
+            if any(len(row) != size or any(value < 0 for value in row) for row in scores.confusion_matrix):
+                raise ValueError("The benchmark confusion matrix is invalid.")
+        return self

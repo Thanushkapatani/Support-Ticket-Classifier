@@ -67,7 +67,7 @@ def _xlsx_tickets(content: bytes) -> list[UploadedTicket]:
         members = archive.infolist()
         if len(members) > 512 or sum(member.file_size for member in members) > _MAX_XLSX_EXPANDED:
             raise UploadError("The expanded XLSX file exceeds the workbook limit.", status=413)
-    with closing(load_workbook(io.BytesIO(content), read_only=True, data_only=False)) as workbook:
+    with closing(load_workbook(io.BytesIO(content), read_only=True, data_only=False, keep_links=False)) as workbook:
         sheet = workbook.worksheets[0]
         if sheet.max_column and sheet.max_column > _MAX_COLUMNS:
             raise UploadError("Provide a worksheet with at most 64 columns.")
@@ -102,6 +102,8 @@ def read_upload(filename: str, content: bytes) -> list[UploadedTicket]:
             with io.StringIO(content.decode("utf-8-sig"), newline="") as stream:
                 return _tickets(csv.reader(stream, strict=True))
         return _xlsx_tickets(content)
-    except (BadZipFile, InvalidFileException, ParseError, DefusedXmlException,
-            KeyError, IndexError, UnicodeError, csv.Error, OSError) as error:
+    except UploadError:
+        raise
+    except (BadZipFile, InvalidFileException, ParseError, DefusedXmlException, csv.Error,
+            IndexError, KeyError, OSError, RuntimeError, TypeError, ValueError) as error:
         raise UploadError("The uploaded file could not be read as CSV or XLSX.") from error

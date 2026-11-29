@@ -1,5 +1,6 @@
 """Opt-in LLM provider adapters with bounded requests and safe error messages."""
 
+import json
 import math
 import os
 from dataclasses import dataclass, field
@@ -7,6 +8,9 @@ from typing import Protocol
 from urllib.parse import urlsplit
 
 import requests
+
+
+_MAX_RESPONSE_BYTES = 64 * 1024
 
 
 class ProviderError(RuntimeError):
@@ -34,26 +38,37 @@ class ChatProvider:
         else:
             endpoint = "/chat/completions"
             payload["max_completion_tokens"] = 350
-        headers = {"Accept": "application/json"}
+        headers = {"Accept": "application/json", "Accept-Encoding": "identity"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
+        raw = bytearray()
         try:
-            response = requests.post(
-                self.base_url + endpoint,
-                json=payload,
-                headers=headers,
-                timeout=self.timeout,
-                allow_redirects=False,
-            )
+            with requests.Session() as session:
+                # Only the explicit provider settings supply credentials or the destination.
+                session.trust_env = False
+                with session.post(
+                    self.base_url + endpoint,
+                    json=payload,
+                    headers=headers,
+                    timeout=self.timeout,
+                    allow_redirects=False,
+                    stream=True,
+                ) as response:
+                    if not 200 <= response.status_code < 300:
+                        raise ProviderError(f"The LLM provider returned HTTP {response.status_code}.")
+                    if response.headers.get("Content-Encoding", "identity").lower() != "identity":
+                        raise ProviderError("The LLM provider returned an unsupported content encoding.")
+                    for chunk in response.iter_content(chunk_size=4096):
+                        if len(raw) + len(chunk) > _MAX_RESPONSE_BYTES:
+                            raise ProviderError("The LLM provider response exceeded the size limit.")
+                        raw.extend(chunk)
         except requests.Timeout as error:
             raise ProviderError("The LLM provider timed out.") from error
         except requests.RequestException as error:
             raise ProviderError("The LLM provider could not be reached.") from error
 
-        if not 200 <= response.status_code < 300:
-            raise ProviderError(f"The LLM provider returned HTTP {response.status_code}.")
         try:
-            data = response.json()
+            data = json.loads(raw)
             message = data["message"] if self.kind == "ollama" else data["choices"][0]["message"]
             content = message["content"]
         except (IndexError, KeyError, RecursionError, TypeError, ValueError) as error:

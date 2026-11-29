@@ -34,10 +34,12 @@ class ProviderTest(unittest.TestCase):
         }
         messages = [{"role": "user", "content": "mock message"}]
         with patch.dict(os.environ, environment, clear=True), patch(
-            "support_ticket_classifier.llm.requests.post"
+            "support_ticket_classifier.llm.requests.Session.post"
         ) as post:
-            post.return_value.status_code = 200
-            post.return_value.json.return_value = {"choices": [{"message": {"content": "mock selection"}}]}
+            response = post.return_value.__enter__.return_value
+            response.status_code = 200
+            response.headers = {}
+            response.iter_content.return_value = [b'{"choices":[{"message":{"content":"mock selection"}}]}']
             self.assertEqual(provider_from_env().generate(messages), "mock selection")
             post.assert_called_once()
             self.assertEqual(post.call_args.args[0], "https://compatible.example/v1/chat/completions")
@@ -48,10 +50,12 @@ class ProviderTest(unittest.TestCase):
     def test_ollama_uses_local_native_endpoint_and_json_format(self):
         environment = {"TICKET_LLM_PROVIDER": "ollama", "TICKET_LLM_MODEL": "mock-local"}
         with patch.dict(os.environ, environment, clear=True), patch(
-            "support_ticket_classifier.llm.requests.post"
+            "support_ticket_classifier.llm.requests.Session.post"
         ) as post:
-            post.return_value.status_code = 200
-            post.return_value.json.return_value = {"message": {"content": "{}"}}
+            response = post.return_value.__enter__.return_value
+            response.status_code = 200
+            response.headers = {}
+            response.iter_content.return_value = [b'{"message":{"content":"{}"}}']
             self.assertEqual(provider_from_env().generate([]), "{}")
             self.assertEqual(post.call_args.args[0], "http://127.0.0.1:11434/api/chat")
             self.assertEqual(post.call_args.kwargs["json"]["format"], "json")
@@ -60,15 +64,30 @@ class ProviderTest(unittest.TestCase):
     def test_provider_errors_hide_response_bodies_and_transport_details(self):
         environment = {"TICKET_LLM_PROVIDER": "ollama", "TICKET_LLM_MODEL": "mock-local"}
         with patch.dict(os.environ, environment, clear=True), patch(
-            "support_ticket_classifier.llm.requests.post"
+            "support_ticket_classifier.llm.requests.Session.post"
         ) as post:
-            post.return_value.status_code = 503
-            post.return_value.text = "private response body"
+            response = post.return_value.__enter__.return_value
+            response.status_code = 503
+            response.iter_content.side_effect = AssertionError("Failed request bodies should not be read.")
             with self.assertRaisesRegex(ProviderError, r"^The LLM provider returned HTTP 503\.$"):
                 provider_from_env().generate([])
             post.side_effect = requests.Timeout("private transport details")
             with self.assertRaisesRegex(ProviderError, r"^The LLM provider timed out\.$"):
                 provider_from_env().generate([])
+
+    def test_provider_bounds_response_before_json_parsing(self):
+        environment = {"TICKET_LLM_PROVIDER": "ollama", "TICKET_LLM_MODEL": "mock-local"}
+        with patch.dict(os.environ, environment, clear=True), patch(
+            "support_ticket_classifier.llm.requests.Session.post"
+        ) as post:
+            response = post.return_value.__enter__.return_value
+            response.status_code = 200
+            response.headers = {}
+            response.iter_content.return_value = [b"x" * 32768, b"y" * 32768, b"z"]
+            with self.assertRaisesRegex(ProviderError, "exceeded the size limit"):
+                provider_from_env().generate([])
+            self.assertTrue(post.call_args.kwargs["stream"])
+            post.return_value.__exit__.assert_called_once()
 
     def test_insecure_remote_url_is_rejected(self):
         environment = {
@@ -105,7 +124,7 @@ class ResolutionTest(unittest.TestCase):
         self.assertGreater(hits[0][1], 0)
 
     def test_offline_draft_returns_references_without_network(self):
-        with patch("support_ticket_classifier.llm.requests.post") as post:
+        with patch("support_ticket_classifier.llm.requests.Session.post") as post:
             result = self.resolve()
         post.assert_not_called()
         self.assertEqual(result["routing"]["recommended_queue"], "Billing Support")

@@ -8,6 +8,7 @@ Run from the repository root with Python 3.10 or newer. Python 3.12 was used for
 
 ```powershell
 py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -e ".[test]"
 .\.venv\Scripts\ticket-dashboard.exe
 ```
@@ -16,6 +17,7 @@ py -3.12 -m venv .venv
 
 ```bash
 python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
 .venv/bin/python -m pip install -e '.[test]'
 .venv/bin/ticket-dashboard
 ```
@@ -73,11 +75,11 @@ Single-ticket bodies can be up to 8,000 characters. Uploads are limited to 2 MiB
 
 ## Offline behavior and provider configuration
 
-The launcher binds both services to loopback. The default resolution mode uses the bundled demonstration articles and produces an agent-review draft. The dashboard distinguishes offline drafting, provider fallback, live model selection, and manual-only review. The UI never sends a customer reply.
+The launcher binds both services to loopback. By default the API accepts only localhost and 127.0.0.1 host headers. The default resolution mode uses the bundled demonstration articles and produces an agent-review draft. The dashboard distinguishes offline drafting, provider fallback, live model selection, and manual-only review. The UI never sends a customer reply.
 
 An operator can explicitly set `TICKET_ENABLE_LLM=true` on the backend and provide the server-side settings in [`.env.example`](../.env.example) to enable the live option for eligible tickets. A client must also opt in for each request. Hosted calls may bill or transfer ticket data. Use approved credentials and ticket content. The local demo does not include authentication or rate limiting. Keep it on loopback pending deployment controls. [Resolution and provider guide](RESOLUTION_AND_ROUTING.md)
 
-The backend accepts optional `TICKET_METRICS_DIR`, `TICKET_KNOWLEDGE_PATH`, and `TICKET_ROUTING_PATH` settings. If running the processes separately, set `TICKET_MODEL_PATH` on the API and `TICKET_API_URL` on the dashboard. API keys stay in the server process.
+An operator can set `TICKET_ALLOWED_HOSTS` to explicit comma-separated hostnames for a separately configured API. The backend also accepts optional `TICKET_METRICS_DIR`, `TICKET_KNOWLEDGE_PATH`, and `TICKET_ROUTING_PATH` settings. If running the processes separately, set `TICKET_MODEL_PATH` on the API and `TICKET_API_URL` on the dashboard. API keys stay in the server process.
 
 ## Tests
 
@@ -85,4 +87,4 @@ The backend accepts optional `TICKET_METRICS_DIR`, `TICKET_KNOWLEDGE_PATH`, and 
 python -m unittest discover -s tests -v
 ```
 
-API integration tests exercise real FastAPI handlers, schemas, single and batch requests, error responses, and the provider boundary. Streamlit AppTest tests submit the dashboard forms through the same FastAPI handlers and check visible results, analytics, and recorded metrics. The local browser smoke test also exercised CSV and XLSX upload and downloaded results over the actual HTTP connection. Provider responses in tests are mocked. The live smoke test used offline resolution only.
+API integration tests exercise real FastAPI handlers, schemas, single and batch requests, error responses, and the provider boundary. Streamlit AppTest tests submit the dashboard forms through the same FastAPI handlers and check visible results, analytics, and recorded metrics. The local browser smoke test also exercised CSV and XLSX upload and downloaded results over the actual HTTP connection. Provider responses in tests are mocked. The first-start smoke test uses offline resolution only. Run it with the installed environment's Python as `python tests/smoke_startup.py` from the checkout. [Final review and merge checks](FINAL_REVIEW.md)

@@ -64,7 +64,7 @@ The system message defines the task and exact JSON fields. The second message co
 | `provider_unavailable` | A missing setting, timeout, HTTP error, or malformed API envelope produces a knowledge-only draft and an explanation of the failure. |
 | `invalid_model_output` | A response with invalid JSON, extra fields, or invalid references is discarded. The program uses the knowledge-only draft. |
 
-The last two statuses are returned as structured JSON with an error and a usable fallback. Check the status in automation. Transport errors exclude credentials and raw provider responses. The candidate and supporting references let a reviewer check whether each draft is relevant. A good reference still requires an agent to validate the draft against the customer's case.
+The last two statuses are returned as structured JSON with an error and a usable fallback. Check the status in automation. Transport errors exclude credentials and raw provider responses. The adapter reads at most 64 KiB of provider JSON, requests an uncompressed response, and uses an independent HTTP session without implicit proxy or credential configuration. The candidate and supporting references let a reviewer check whether each draft is relevant. A good reference still requires an agent to validate the draft against the customer's case.
 
 ## Placement interview discussion
 

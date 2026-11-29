@@ -8,6 +8,7 @@ From the repository root, run these commands in PowerShell.
 
 ```powershell
 py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -e ".[test]"
 .\.venv\Scripts\ticket-dashboard.exe
 ```
@@ -36,7 +37,7 @@ ticket-classifier resolve --model category.joblib "Can you help us set up email-
 
 `resolve` looks up labeled demo articles and returns an editable draft, references, and a queue recommendation. Every draft requires human review. The default mode is offline. Optional OpenAI-compatible and Ollama adapters require explicit `--use-llm` and environment settings. Provider behavior is covered by mock tests. Live integration remains unverified. [Provider setup and interview guide](docs/RESOLUTION_AND_ROUTING.md)
 
-The CLI also accepts a UTF-8 CSV with `text` and `category` columns for its original holdout workflow. Use the workbook commands to reproduce the grouped evaluation.
+The CLI also accepts a UTF-8 CSV with `text` and `category` columns for a duplicate-aware grouped holdout. Use the workbook commands to reproduce the grouped evaluation.
 
 ## Findings
 

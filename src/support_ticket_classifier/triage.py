@@ -73,8 +73,12 @@ _PATTERNS = {
         r"(?:(?:completely|currently|still) )?(?:down|offline|unavailable))\b"
     ),
     "broad": (
-        r"\b(?:all (?:our |the )?(?:users|customers|agents)|entire (?:company|organization)"
-        r"|widespread|company-wide|(?:no one|none of (?:our |the )?(?:users|customers|agents))"
+        r"\b(?:(?:for|affects?|affecting) all (?:of )?(?:our |the )?(?:users|customers|agents)"
+        r"|all (?:of )?(?:our |the )?(?:users|customers|agents)"
+        r" (?:(?:are |were )?affected|cannot (?:access|log in|work))"
+        r"|(?:affects?|affecting) (?:the )?entire (?:company|organization)"
+        r"|(?:widespread|company-wide) (?:outage|impact|disruption)"
+        r"|(?:no one|none of (?:our |the )?(?:users|customers|agents))"
         r" can (?:access|log in|work))\b"
     ),
     "blocked": (

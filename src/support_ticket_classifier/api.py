@@ -12,6 +12,7 @@ from fastapi import FastAPI, File, HTTPException, Request, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from .api_models import (
@@ -88,17 +89,20 @@ class ApiSettings:
     knowledge_path: Path | None = None
     routing_path: Path | None = None
     llm_enabled: bool = False
+    allowed_hosts: tuple[str, ...] = ("127.0.0.1", "localhost")
 
     @classmethod
     def from_environment(cls):
         knowledge = os.environ.get("TICKET_KNOWLEDGE_PATH")
         routing = os.environ.get("TICKET_ROUTING_PATH")
+        hosts = os.environ.get("TICKET_ALLOWED_HOSTS", "127.0.0.1,localhost")
         return cls(
             model_path=Path(os.environ.get("TICKET_MODEL_PATH", "category.joblib")),
             metrics_dir=Path(os.environ.get("TICKET_METRICS_DIR", "docs/optimization")),
             knowledge_path=Path(knowledge) if knowledge else None,
             routing_path=Path(routing) if routing else None,
             llm_enabled=os.environ.get("TICKET_ENABLE_LLM", "").strip().lower() == "true",
+            allowed_hosts=tuple(host.strip() for host in hosts.split(",") if host.strip()),
         )
 
 
@@ -143,9 +147,9 @@ def _runtime(request: Request) -> Runtime:
 
 
 def create_app(settings: ApiSettings | None = None) -> FastAPI:
+    config = settings or ApiSettings.from_environment()
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        config = settings or ApiSettings.from_environment()
         app.state.llm_enabled = config.llm_enabled
         app.state.runtime = None
         app.state.metrics = None
@@ -172,6 +176,7 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     app.add_middleware(RequestSizeLimit)
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(config.allowed_hosts), www_redirect=False)
 
     @app.middleware("http")
     async def log_request(request: Request, call_next):

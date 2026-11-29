@@ -13,7 +13,7 @@ from streamlit.testing.v1 import AppTest
 from support_ticket_classifier.api import ApiSettings, create_app
 from support_ticket_classifier.classifier import text_pipeline
 from support_ticket_classifier.dashboard import __file__ as dashboard_file
-from support_ticket_classifier.dashboard_client import ApiClient, batch_records, safe_spreadsheet_value
+from support_ticket_classifier.dashboard_client import ApiClient, DashboardError, batch_records, safe_spreadsheet_value
 from support_ticket_classifier.launcher import main as launch
 
 BILLING = "How do I view the invoice for this payment?"
@@ -33,13 +33,14 @@ class DashboardIntegrationTest(unittest.TestCase):
         joblib.dump(model, model_path)
         cls.settings = ApiSettings(
             model_path=model_path, metrics_dir=Path(__file__).resolve().parents[1] / "docs" / "optimization",
+            allowed_hosts=("testserver",),
         )
 
     @staticmethod
     def connect(backend):
         def relay(method, url, *, timeout, allow_redirects, **kwargs):
             return backend.request(method, urlsplit(url).path, follow_redirects=allow_redirects, **kwargs)
-        return patch("support_ticket_classifier.dashboard_client.requests.request", side_effect=relay)
+        return patch("support_ticket_classifier.dashboard_client.requests.Session.request", side_effect=relay)
 
     def test_pages_submit_to_real_fastapi_handlers_and_render_results(self):
         with TestClient(create_app(self.settings)) as backend, self.connect(backend):
@@ -73,6 +74,14 @@ class DashboardIntegrationTest(unittest.TestCase):
         self.assertEqual(safe_spreadsheet_value(exported["ticket_id"]), "'=1+2")
         self.assertEqual(safe_spreadsheet_value(-0.12), -0.12)
 
+
+    def test_dashboard_client_rejects_non_object_http_payload(self):
+        with patch("support_ticket_classifier.dashboard_client.requests.Session.request") as request:
+            request.return_value.status_code = 200
+            request.return_value.json.return_value = ["unexpected"]
+            with self.assertRaisesRegex(DashboardError, "unreadable response"):
+                ApiClient().health()
+        self.assertEqual(safe_spreadsheet_value("\t123"), "'\t123")
 
     def test_launcher_keeps_provider_credentials_in_the_api_process(self):
         exited = Mock()

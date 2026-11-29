@@ -41,16 +41,27 @@ class TicketClassifierTest(unittest.TestCase):
 
     def test_csv_holdout_preserves_a_rare_category(self):
         tickets = pd.DataFrame({
-            "text": ["Invoice overdue"] * 20 + ["Forgot password", "Reset password"],
+            "text": ["Invoice overdue"] * 19 + ["Duplicate transaction", "Forgot password", "Reset password"],
             "category": ["billing"] * 20 + ["access"] * 2,
         })
         model, report = train_and_evaluate(tickets)
         self.assertEqual(report["per_category"]["access"]["support"], 1)
         self.assertEqual(predict(model, "Reset password"), "access")
-        with self.assertRaisesRegex(ValueError, "two tickets per category"):
+        self.assertEqual(report["source_rows"], 22)
+        self.assertEqual(report["training_tickets"] + report["holdout_tickets"], 4)
+        with self.assertRaisesRegex(ValueError, "Too few distinct groups"):
             train_and_evaluate(tickets.iloc[:-1])
         with self.assertRaisesRegex(ValueError, "at least one word"):
             predict(model, "<br> https://example.com")
+
+
+    def test_csv_rejects_conflicting_normalized_labels(self):
+        tickets = pd.DataFrame({
+            "text": ["Invoice 12 is overdue", "Invoice 34 is overdue"],
+            "category": ["billing", "access"],
+        })
+        with self.assertRaisesRegex(ValueError, "conflicting category labels"):
+            train_and_evaluate(tickets)
 
 
 if __name__ == "__main__":

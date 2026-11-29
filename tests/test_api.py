@@ -33,7 +33,7 @@ class ApiTest(unittest.TestCase):
 
     def app(self, **overrides):
         return create_app(ApiSettings(**{
-            "model_path": self.model_path, "metrics_dir": METRICS, **overrides,
+            "model_path": self.model_path, "metrics_dir": METRICS, "allowed_hosts": ("testserver",), **overrides,
         }))
 
     def test_load_once_metadata_and_swagger(self):
@@ -64,6 +64,11 @@ class ApiTest(unittest.TestCase):
                 )
             load.assert_called_once_with(self.model_path)
 
+    def test_local_api_rejects_unconfigured_hosts(self):
+        with TestClient(self.app(allowed_hosts=("127.0.0.1",))) as client:
+            self.assertEqual(client.get("/health").status_code, 400)
+            self.assertEqual(client.get("http://127.0.0.1/health").status_code, 200)
+
     def test_missing_artifact_keeps_health_and_metrics_accessible(self):
         with TestClient(self.app(model_path=self.model_path.with_suffix(".absent"))) as client:
             self.assertEqual(client.get("/health").status_code, 503)
@@ -71,8 +76,20 @@ class ApiTest(unittest.TestCase):
             self.assertEqual(client.get("/model-metrics").status_code, 200)
             self.assertEqual(client.post("/analyze", json={"text": BILLING}).status_code, 503)
 
+    def test_inconsistent_benchmark_is_unavailable_without_breaking_inference(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            comparison = json.loads((METRICS / "model-comparison.json").read_text(encoding="utf-8"))
+            comparison["models"][comparison["selected_model"]]["confusion_matrix"] = [[1]]
+            (directory / "model-comparison.json").write_text(json.dumps(comparison), encoding="utf-8")
+            (directory / "quality-audit.json").write_bytes((METRICS / "quality-audit.json").read_bytes())
+            with TestClient(self.app(metrics_dir=directory)) as client:
+                self.assertFalse(client.get("/health").json()["metrics_available"])
+                self.assertEqual(client.get("/model-metrics").status_code, 503)
+                self.assertEqual(client.post("/analyze", json={"text": BILLING}).status_code, 200)
+
     def test_resolve_is_offline_by_default_and_requires_server_opt_in(self):
-        with patch("support_ticket_classifier.llm.requests.post") as post, TestClient(self.app()) as client:
+        with patch("support_ticket_classifier.llm.requests.Session.post") as post, TestClient(self.app()) as client:
             response = client.post("/resolve", json={"text": BILLING})
             self.assertEqual(response.status_code, 200)
             draft = response.json()["resolution"]

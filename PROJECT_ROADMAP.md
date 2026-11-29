@@ -1,6 +1,6 @@
 # Project roadmap
 
-PR #1 contains the category baseline, dataset quality work, unified triage, grounded resolution drafts, and the local API and dashboard. Subsequent phases should include reproduction steps, tests, and an explanation of how the change was evaluated.
+PR #1 contains the category baseline, dataset quality work, unified triage, grounded resolution drafts, and the local API and dashboard. The final review records the release scope and merge checks. [Final review](docs/FINAL_REVIEW.md) Subsequent phases should include reproduction steps, tests, and an explanation of how the change was evaluated.
 
 | Phase | Pull request scope | Evidence before advancing |
 | --- | --- | --- |

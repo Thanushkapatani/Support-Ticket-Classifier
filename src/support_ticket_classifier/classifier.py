@@ -1,11 +1,9 @@
 """Ticket data validation, training, and evaluation."""
 
 import html
-import math
 import re
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -81,26 +79,29 @@ def text_pipeline(estimator, preprocessor=clean_text) -> Pipeline:
 
 def train_and_evaluate(tickets: pd.DataFrame, seed: int = 42) -> tuple[Pipeline, dict]:
     """Evaluate on a stratified holdout, then refit using all labeled tickets."""
-    category_counts = tickets["category"].value_counts()
-    if len(category_counts) < 2 or category_counts.min() < 2:
-        raise ValueError("Training requires at least two categories and two tickets per category.")
+    # Local imports keep the shared cleaning functions usable by the workbook pipeline.
+    from .optimization import grouped_folds
+    from .quality import compare_templates
+    from .workbook import normalize_template
 
-    # Keep every category represented in both partitions, including rare categories.
-    rng = np.random.default_rng(seed)
-    train_indices = []
-    test_indices = []
-    for positions in tickets.groupby("category").indices.values():
-        shuffled = rng.permutation(positions)
-        test_count = min(len(positions) - 1, math.ceil(len(positions) / 4))
-        test_indices.extend(shuffled[:test_count])
-        train_indices.extend(shuffled[test_count:])
-
-    training = tickets.iloc[train_indices]
-    holdout = tickets.iloc[test_indices]
-    model = text_pipeline(LogisticRegression(class_weight="balanced", max_iter=1000))
+    templates = tickets[["text", "category"]].assign(text=tickets["text"].map(normalize_template))
+    templates = templates.loc[templates["text"].ne("")].drop_duplicates()
+    if templates["text"].duplicated().any():
+        raise ValueError("A normalized CSV ticket has conflicting category labels.")
+    templates = templates.sort_values("text").reset_index(drop=True)
+    roots, _ = compare_templates(templates["text"].tolist())
+    groups = templates["text"].map(roots).to_numpy()
+    labels = templates["category"].to_numpy()
+    train_indices, test_indices = grouped_folds(labels, groups, maximum_folds=4, seed=seed)[0]
+    training = templates.iloc[train_indices]
+    holdout = templates.iloc[test_indices]
+    model = text_pipeline(
+        LogisticRegression(class_weight="balanced", max_iter=1000),
+        preprocessor=normalize_template,
+    )
     model.fit(training["text"], training["category"])
     predicted = model.predict(holdout["text"])
-    labels = sorted(category_counts.index)
+    labels = sorted(templates['category'].unique())
     precision, recall, f1, support = precision_recall_fscore_support(
         holdout["category"], predicted, labels=labels, zero_division=0
     )
@@ -108,6 +109,8 @@ def train_and_evaluate(tickets: pd.DataFrame, seed: int = 42) -> tuple[Pipeline,
         training["text"], training["category"]
     )
     report = {
+        "protocol": "Grouped holdout on distinct normalized CSV templates",
+        "source_rows": len(tickets),
         "training_tickets": len(training),
         "holdout_tickets": len(holdout),
         "accuracy": accuracy_score(holdout["category"], predicted),
@@ -125,7 +128,7 @@ def train_and_evaluate(tickets: pd.DataFrame, seed: int = 42) -> tuple[Pipeline,
             for index, label in enumerate(labels)
         },
     }
-    model.fit(tickets["text"], tickets["category"])
+    model.fit(templates["text"], templates["category"])
     return model, report
 
 

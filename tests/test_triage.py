@@ -51,6 +51,11 @@ class PriorityTest(unittest.TestCase):
                 self.assertEqual(result["level"], "medium")
                 self.assertTrue(result["review_reasons"])
 
+    def test_general_user_mention_does_not_establish_widespread_impact(self):
+        result = assess_priority("The service is down. All users can still log in.")
+        self.assertEqual(result["level"], "high")
+        self.assertTrue(result["review_reasons"])
+
     def test_intake_context_and_custom_cutoffs(self):
         text = "The platform is down for all customers."
         conflicting = assess_priority(text, PriorityContext(impact="single_user"))
