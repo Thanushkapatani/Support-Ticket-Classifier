@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 from matplotlib.figure import Figure
 from sklearn.metrics import ConfusionMatrixDisplay
 
@@ -70,7 +71,7 @@ def write_benchmark(folder: Path, report: dict) -> None:
         positions = [index + (offset - 1.5) * 0.19 for index in range(len(models))]
         axis.bar(positions, [scores[key] for scores in models.values()], width=0.18,
                  label=name, color=colors[offset])
-    axis.set_xticks(range(len(models)), list(models))
+    axis.set_xticks(range(len(models)), list(models), rotation=15 if len(models) > 4 else 0)
     axis.set_ylim(0, 1)
     axis.set_ylabel("Score")
     axis.set_title("Category model comparison on out-of-fold template predictions", loc="left")
@@ -86,3 +87,63 @@ def write_benchmark(folder: Path, report: dict) -> None:
     display.plot(ax=axis, cmap="Blues", xticks_rotation=35, colorbar=False)
     axis.set_title(f"{selected} · out-of-fold template counts")
     figure.savefig(folder / "confusion-matrix.png", dpi=140)
+
+
+def write_quality(folder: Path, cleaned_path: Path, cleaned, inventory, pairs: list, report: dict) -> None:
+    """Export row provenance, template and pair inventories, and audit figures."""
+    folder.mkdir(parents=True, exist_ok=True)
+    cleaned_path.parent.mkdir(parents=True, exist_ok=True)
+    cleaned.to_csv(cleaned_path, index=False)
+    inventory = inventory.copy()
+    for column in inventory.filter(like="_counts"):
+        inventory[column] = inventory[column].map(lambda counts: json.dumps(counts, ensure_ascii=False))
+    inventory.to_csv(folder / "template-inventory.csv", index=False)
+    pd.DataFrame(pairs).to_csv(folder / "template-pairs.csv", index=False)
+    write_json(folder, "quality-audit.json", report)
+
+    figure = Figure(figsize=(12, 5), layout="constrained")
+    counts_axis, conflict_axis = figure.subplots(1, 2)
+    stages = {
+        "Workbook records": report["source_records"],
+        "Distinct exact bodies": report["distinct_raw_bodies"],
+        "Normalized templates": report["distinct_templates"],
+        "Validation groups": report["validation_groups"],
+    }
+    _horizontal_counts(counts_axis, stages, "Repeated text reduces evaluation size")
+    counts_axis.set_xlabel("Count")
+    levels = (("exact_body_rows", "Exact bodies"), ("template_rows", "Templates"),
+              ("validation_group_rows", "Validation groups"))
+    labels = report["label_conflicts"]
+    for offset, (key, name) in enumerate(levels):
+        positions = [index + (offset - 1) * 0.24 for index in range(len(labels))]
+        bars = conflict_axis.bar(positions, [item[key] for item in labels.values()],
+                                 width=0.22, label=name)
+        conflict_axis.bar_label(bars, padding=2, fontsize=8)
+    conflict_axis.set_title("Rows flagged for inconsistent labels", loc="left")
+    conflict_axis.set_xticks(range(len(labels)), [label.title() for label in labels])
+    conflict_axis.set_ylim(0, max(report["source_records"], 1) * 1.2)
+    conflict_axis.set_ylabel("Workbook rows")
+    conflict_axis.legend(loc="upper left")
+    figure.savefig(folder / "quality-counts.png", dpi=140)
+
+    figure = Figure(figsize=(12, 4.5), layout="constrained")
+    full_axis, phrase_axis = figure.subplots(1, 2)
+    full_axis.hist([pair["sequence_similarity"] for pair in pairs], bins=np.linspace(0, 1, 21),
+                   color=_BLUE)
+    thresholds = report["thresholds"]
+    full_axis.axvline(thresholds["full_text_sequence_similarity"], color="#9c5019",
+                      linestyle="--", label="Grouping threshold")
+    full_axis.set(xlabel="Full-text similarity", ylabel="Template pairs",
+                  title="Full-text screening")
+    full_axis.legend()
+    for flagged, color, name in [(False, _BLUE, "Separate groups"), (True, "#9c5019", "Grouped pair")]:
+        points = [point for point in pairs if bool(point["grouping_reason"]) == flagged]
+        phrase_axis.scatter([point["shared_phrase_words"] for point in points],
+                            [point["character_cosine"] for point in points],
+                            color=color, label=name, alpha=0.8 if flagged else 0.25)
+    phrase_axis.axhline(thresholds["shared_phrase_character_cosine"], color="#777", linestyle="--")
+    phrase_axis.axvline(thresholds["shared_phrase_minimum_words"], color="#777", linestyle="--")
+    phrase_axis.set(xlabel="Longest shared phrase (words)", ylabel="Character n-gram cosine",
+                    title="Long-phrase screening")
+    phrase_axis.legend()
+    figure.savefig(folder / "similarity-screen.png", dpi=140)

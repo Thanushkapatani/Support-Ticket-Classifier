@@ -1,3 +1,4 @@
 include PROJECT_ROADMAP.md
-recursive-include docs *.md *.json *.png
+include data/cleaned_tickets.csv
+recursive-include docs *.md *.json *.png *.csv
 recursive-include tests test_*.py

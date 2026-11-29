@@ -13,7 +13,7 @@ from .classifier import text_pipeline
 from .workbook import CATEGORY, category_templates, normalize_template
 
 
-def _scores(labels, predicted, classes) -> dict:
+def classification_scores(labels, predicted, classes) -> dict:
     precision, recall, f1, support = precision_recall_fscore_support(
         labels, predicted, labels=classes, zero_division=0
     )
@@ -55,7 +55,7 @@ def benchmark_categories(tickets: pd.DataFrame, seed: int = 42) -> tuple[Pipelin
     results = {}
     for name, model in models.items():
         predictions = cross_val_predict(model, text, labels, cv=splits)
-        results[name] = _scores(labels, predictions, classes)
+        results[name] = classification_scores(labels, predictions, classes)
 
     # Prefer higher macro F1, then accuracy. Ties preserve the candidate order above.
     best = max(candidates, key=lambda name: (results[name]["macro_f1"], results[name]["accuracy"]))

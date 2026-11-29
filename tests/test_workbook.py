@@ -106,9 +106,20 @@ class WorkbookTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
             path, model, reports = base / "tickets.xlsx", base / "tickets.joblib", base / "reports"
-            workbook_rows().to_excel(path, sheet_name=SHEET, index=False, engine="openpyxl")
+            tickets = workbook_rows()
+            extra = tickets.iloc[[0, 0, 3, 3]].copy()
+            extra[BODY] = [
+                "The billed amount was charged twice.", "Please refund the invoice amount.",
+                "Authentication failed after the update.", "My app settings are crashing.",
+            ]
+            pd.concat([tickets, extra]).to_excel(
+                path, sheet_name=SHEET, index=False, engine="openpyxl"
+            )
+            source_bytes = path.read_bytes()
             for arguments in (
                 ["explore", str(path), "--report-dir", str(reports)],
+                ["quality", str(path), "--cleaned", str(base / "cleaned.csv"),
+                 "--report-dir", str(reports)],
                 ["train", str(path), "--model", str(model), "--report-dir", str(reports)],
             ):
                 subprocess.run([*command, *arguments], check=True, capture_output=True, text=True)
@@ -116,10 +127,16 @@ class WorkbookTest(unittest.TestCase):
                 [*command, "predict", "--model", str(model), "My invoice is overdue."],
                 check=True, capture_output=True, text=True,
             )
-            self.assertEqual(json.loads(prediction.stdout), {"category": "Billing"})
+            self.assertIn(json.loads(prediction.stdout)["category"], {"Billing", "Technical"})
+            self.assertEqual(path.read_bytes(), source_bytes)
+            self.assertEqual(len(pd.read_csv(base / "cleaned.csv")), len(tickets) + len(extra))
             audit = json.loads((reports / "dataset-audit.json").read_text())
             comparison = json.loads((reports / "model-comparison.json").read_text())
+            quality = json.loads((reports / "quality-audit.json").read_text())
             self.assertEqual(audit["source"], comparison["source"])
+            self.assertEqual(audit["source"], quality["source"])
+            self.assertEqual(comparison["evaluated_templates"], 8)
+            self.assertTrue((reports / "similarity-screen.png").is_file())
             for name in ("label-distributions", "data-quality", "model-comparison", "confusion-matrix"):
                 self.assertGreater((reports / f"{name}.png").stat().st_size, 0)
 

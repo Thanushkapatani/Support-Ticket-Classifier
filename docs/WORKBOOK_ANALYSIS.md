@@ -1,5 +1,7 @@
 # Workbook audit and category benchmark
 
+This page records the initial workbook baseline. The current CLI trains with nested grouped validation. [Data quality and optimization](DATA_QUALITY_AND_OPTIMIZATION.md)
+
 ## Data examined
 
 The workbook contains a 500-row, 24-column ticket sheet, a summary dashboard, and a data dictionary. The analysis uses the `Support Tickets Dataset` sheet for records and the dictionary to interpret fields. The audit JSON records every column's stored type, missing count, and number of distinct nonmissing values, plus the workbook's SHA-256 fingerprint. [Dataset audit JSON](results/dataset-audit.json)

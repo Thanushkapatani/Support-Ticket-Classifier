@@ -1,0 +1,2062 @@
+{
+  "protocol": "Nested stratified group cross-validation on distinct normalized templates",
+  "seed": 42,
+  "categories": [
+    "Account Management",
+    "Billing & Payments",
+    "Feature Request",
+    "Onboarding & Setup",
+    "Performance & Downtime",
+    "SLA & Compliance",
+    "Technical Bug"
+  ],
+  "evaluated_templates": 44,
+  "evaluated_groups": 43,
+  "outer_folds": [
+    {
+      "fold": 1,
+      "test_template_ids": [
+        "T-66324adb0e1f027f",
+        "T-b141490932cfc3e0",
+        "T-e39b72ca08457fe0",
+        "T-24d25415c142a429",
+        "T-21e0a0d649122290",
+        "T-ab2c37d4488b9053",
+        "T-249f7a86653265d5",
+        "T-4d9d5b0a45ac572d",
+        "T-e254359ac1f1f1ca",
+        "T-cc11c98a72bf7516",
+        "T-497ef40772a5585d"
+      ],
+      "test_group_ids": [
+        "G-21e0a0d649122290",
+        "G-249f7a86653265d5",
+        "G-24d25415c142a429",
+        "G-497ef40772a5585d",
+        "G-66324adb0e1f027f",
+        "G-ab2c37d4488b9053",
+        "G-b141490932cfc3e0",
+        "G-cc11c98a72bf7516",
+        "G-e254359ac1f1f1ca",
+        "G-e39b72ca08457fe0"
+      ],
+      "inner_validation_group_ids": [
+        [
+          "G-120bf61180309a5f",
+          "G-253abd5db4e213d0",
+          "G-543ee641647cfd92",
+          "G-56c668f372362f30",
+          "G-7f7dbc6d38904d1b",
+          "G-86ce883dcb199f49",
+          "G-99caf91d53192e23",
+          "G-9c07526fa6f5a86e",
+          "G-9d01e05bba43e30f",
+          "G-ead44b29bbbe7bad",
+          "G-fe6f646ae125d329"
+        ],
+        [
+          "G-0349b60074a235df",
+          "G-04f2f3e244630673",
+          "G-611dadbc5feda3ee",
+          "G-63069c5f08591dbb",
+          "G-6514c5f4ffbf2bc3",
+          "G-8eeca6f6df44fc54",
+          "G-a80329b307e03f9d",
+          "G-cff50714bd682751",
+          "G-d0cb66c1c5616461",
+          "G-e0af673fa6ecd52b",
+          "G-f8bbba491ef35189"
+        ],
+        [
+          "G-12cdbaa3c858d54f",
+          "G-1a0a2a9c454ea263",
+          "G-52c276217ef4b472",
+          "G-6f570c5a51e0b838",
+          "G-a2a59260b1c37152",
+          "G-c847c484e295e632",
+          "G-d71378e67bf5d4b2",
+          "G-dbc3b5961313c809",
+          "G-e3fee169ff591579",
+          "G-eb6913dafdc87503",
+          "G-ed399c3018bb8414"
+        ]
+      ],
+      "selected_family": "Logistic Regression",
+      "tuning": {
+        "Logistic Regression": {
+          "parameters": {
+            "classifier__C": 1.0,
+            "classifier__class_weight": "balanced",
+            "tfidf__analyzer": "word",
+            "tfidf__ngram_range": [
+              1,
+              2
+            ]
+          },
+          "mean_inner_macro_f1": 0.30090702947845804
+        },
+        "Multinomial Naive Bayes": {
+          "parameters": {
+            "classifier__alpha": 0.1,
+            "classifier__fit_prior": true,
+            "tfidf__analyzer": "word",
+            "tfidf__ngram_range": [
+              1,
+              1
+            ]
+          },
+          "mean_inner_macro_f1": 0.2984126984126984
+        },
+        "Linear SVM": {
+          "parameters": {
+            "classifier__C": 0.1,
+            "classifier__class_weight": "balanced",
+            "tfidf__analyzer": "word",
+            "tfidf__ngram_range": [
+              1,
+              2
+            ]
+          },
+          "mean_inner_macro_f1": 0.30090702947845804
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "test_template_ids": [
+        "T-12cdbaa3c858d54f",
+        "T-7f7dbc6d38904d1b",
+        "T-543ee641647cfd92",
+        "T-1a0a2a9c454ea263",
+        "T-99caf91d53192e23",
+        "T-c847c484e295e632",
+        "T-611dadbc5feda3ee",
+        "T-a2a59260b1c37152",
+        "T-dbc3b5961313c809",
+        "T-a80329b307e03f9d",
+        "T-f8bbba491ef35189"
+      ],
+      "test_group_ids": [
+        "G-12cdbaa3c858d54f",
+        "G-1a0a2a9c454ea263",
+        "G-543ee641647cfd92",
+        "G-611dadbc5feda3ee",
+        "G-7f7dbc6d38904d1b",
+        "G-99caf91d53192e23",
+        "G-a2a59260b1c37152",
+        "G-a80329b307e03f9d",
+        "G-c847c484e295e632",
+        "G-dbc3b5961313c809",
+        "G-f8bbba491ef35189"
+      ],
+      "inner_validation_group_ids": [
+        [
+          "G-0349b60074a235df",
+          "G-04f2f3e244630673",
+          "G-249f7a86653265d5",
+          "G-497ef40772a5585d",
+          "G-ab2c37d4488b9053",
+          "G-d0cb66c1c5616461",
+          "G-e254359ac1f1f1ca",
+          "G-e3fee169ff591579",
+          "G-ed399c3018bb8414",
+          "G-fe6f646ae125d329"
+        ],
+        [
+          "G-52c276217ef4b472",
+          "G-56c668f372362f30",
+          "G-6514c5f4ffbf2bc3",
+          "G-6f570c5a51e0b838",
+          "G-b141490932cfc3e0",
+          "G-cc11c98a72bf7516",
+          "G-cff50714bd682751",
+          "G-e0af673fa6ecd52b",
+          "G-e39b72ca08457fe0",
+          "G-ead44b29bbbe7bad",
+          "G-eb6913dafdc87503"
+        ],
+        [
+          "G-120bf61180309a5f",
+          "G-21e0a0d649122290",
+          "G-24d25415c142a429",
+          "G-253abd5db4e213d0",
+          "G-63069c5f08591dbb",
+          "G-66324adb0e1f027f",
+          "G-86ce883dcb199f49",
+          "G-8eeca6f6df44fc54",
+          "G-9c07526fa6f5a86e",
+          "G-9d01e05bba43e30f",
+          "G-d71378e67bf5d4b2"
+        ]
+      ],
+      "selected_family": "Linear SVM",
+      "tuning": {
+        "Logistic Regression": {
+          "parameters": {
+            "classifier__C": 1.0,
+            "classifier__class_weight": "balanced",
+            "tfidf__analyzer": "word",
+            "tfidf__ngram_range": [
+              1,
+              1
+            ]
+          },
+          "mean_inner_macro_f1": 0.4888888888888889
+        },
+        "Multinomial Naive Bayes": {
+          "parameters": {
+            "classifier__alpha": 0.5,
+            "classifier__fit_prior": false,
+            "tfidf__analyzer": "word",
+            "tfidf__ngram_range": [
+              1,
+              2
+            ]
+          },
+          "mean_inner_macro_f1": 0.4430839002267573
+        },
+        "Linear SVM": {
+          "parameters": {
+            "classifier__C": 10.0,
+            "classifier__class_weight": null,
+            "tfidf__analyzer": "word",
+            "tfidf__ngram_range": [
+              1,
+              2
+            ]
+          },
+          "mean_inner_macro_f1": 0.4920634920634919
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "test_template_ids": [
+        "T-d71378e67bf5d4b2",
+        "T-120bf61180309a5f",
+        "T-6f570c5a51e0b838",
+        "T-9c07526fa6f5a86e",
+        "T-63069c5f08591dbb",
+        "T-56c668f372362f30",
+        "T-e0af673fa6ecd52b",
+        "T-9d01e05bba43e30f",
+        "T-ed399c3018bb8414",
+        "T-86ce883dcb199f49",
+        "T-fe6f646ae125d329"
+      ],
+      "test_group_ids": [
+        "G-120bf61180309a5f",
+        "G-56c668f372362f30",
+        "G-63069c5f08591dbb",
+        "G-6f570c5a51e0b838",
+        "G-86ce883dcb199f49",
+        "G-9c07526fa6f5a86e",
+        "G-9d01e05bba43e30f",
+        "G-d71378e67bf5d4b2",
+        "G-e0af673fa6ecd52b",
+        "G-ed399c3018bb8414",
+        "G-fe6f646ae125d329"
+      ],
+      "inner_validation_group_ids": [
+        [
+          "G-0349b60074a235df",
+          "G-12cdbaa3c858d54f",
+          "G-249f7a86653265d5",
+          "G-8eeca6f6df44fc54",
+          "G-a2a59260b1c37152",
+          "G-ab2c37d4488b9053",
+          "G-c847c484e295e632",
+          "G-cc11c98a72bf7516",
+          "G-e254359ac1f1f1ca",
+          "G-f8bbba491ef35189"
+        ],
+        [
+          "G-21e0a0d649122290",
+          "G-24d25415c142a429",
+          "G-253abd5db4e213d0",
+          "G-543ee641647cfd92",
+          "G-6514c5f4ffbf2bc3",
+          "G-7f7dbc6d38904d1b",
+          "G-99caf91d53192e23",
+          "G-dbc3b5961313c809",
+          "G-e3fee169ff591579",
+          "G-ead44b29bbbe7bad",
+          "G-eb6913dafdc87503"
+        ],
+        [
+          "G-04f2f3e244630673",
+          "G-1a0a2a9c454ea263",
+          "G-497ef40772a5585d",
+          "G-52c276217ef4b472",
+          "G-611dadbc5feda3ee",
+          "G-66324adb0e1f027f",
+          "G-a80329b307e03f9d",
+          "G-b141490932cfc3e0",
+          "G-cff50714bd682751",
+          "G-d0cb66c1c5616461",
+          "G-e39b72ca08457fe0"
+        ]
+      ],
+      "selected_family": "Logistic Regression",
+      "tuning": {
+        "Logistic Regression": {
+          "parameters": {
+            "classifier__C": 0.1,
+            "classifier__class_weight": "balanced",
+            "tfidf__analyzer": "word",
+            "tfidf__ngram_range": [
+              1,
+              1
+            ]
+          },
+          "mean_inner_macro_f1": 0.42698412698412697
+        },
+        "Multinomial Naive Bayes": {
+          "parameters": {
+            "classifier__alpha": 1.0,
+            "classifier__fit_prior": false,
+            "tfidf__analyzer": "word",
+            "tfidf__ngram_range": [
+              1,
+              1
+            ]
+          },
+          "mean_inner_macro_f1": 0.373015873015873
+        },
+        "Linear SVM": {
+          "parameters": {
+            "classifier__C": 10.0,
+            "classifier__class_weight": null,
+            "tfidf__analyzer": "word",
+            "tfidf__ngram_range": [
+              1,
+              1
+            ]
+          },
+          "mean_inner_macro_f1": 0.40317460317460324
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "test_template_ids": [
+        "T-52c276217ef4b472",
+        "T-8eeca6f6df44fc54",
+        "T-cff50714bd682751",
+        "T-e3fee169ff591579",
+        "T-eb6913dafdc87503",
+        "T-0349b60074a235df",
+        "T-04f2f3e244630673",
+        "T-6514c5f4ffbf2bc3",
+        "T-253abd5db4e213d0",
+        "T-d0cb66c1c5616461",
+        "T-ead44b29bbbe7bad"
+      ],
+      "test_group_ids": [
+        "G-0349b60074a235df",
+        "G-04f2f3e244630673",
+        "G-253abd5db4e213d0",
+        "G-52c276217ef4b472",
+        "G-6514c5f4ffbf2bc3",
+        "G-8eeca6f6df44fc54",
+        "G-cff50714bd682751",
+        "G-d0cb66c1c5616461",
+        "G-e3fee169ff591579",
+        "G-ead44b29bbbe7bad",
+        "G-eb6913dafdc87503"
+      ],
+      "inner_validation_group_ids": [
+        [
+          "G-249f7a86653265d5",
+          "G-24d25415c142a429",
+          "G-497ef40772a5585d",
+          "G-56c668f372362f30",
+          "G-7f7dbc6d38904d1b",
+          "G-86ce883dcb199f49",
+          "G-9c07526fa6f5a86e",
+          "G-a2a59260b1c37152",
+          "G-b141490932cfc3e0",
+          "G-e39b72ca08457fe0"
+        ],
+        [
+          "G-12cdbaa3c858d54f",
+          "G-543ee641647cfd92",
+          "G-6f570c5a51e0b838",
+          "G-c847c484e295e632",
+          "G-cc11c98a72bf7516",
+          "G-d71378e67bf5d4b2",
+          "G-dbc3b5961313c809",
+          "G-e0af673fa6ecd52b",
+          "G-ed399c3018bb8414",
+          "G-f8bbba491ef35189",
+          "G-fe6f646ae125d329"
+        ],
+        [
+          "G-120bf61180309a5f",
+          "G-1a0a2a9c454ea263",
+          "G-21e0a0d649122290",
+          "G-611dadbc5feda3ee",
+          "G-63069c5f08591dbb",
+          "G-66324adb0e1f027f",
+          "G-99caf91d53192e23",
+          "G-9d01e05bba43e30f",
+          "G-a80329b307e03f9d",
+          "G-ab2c37d4488b9053",
+          "G-e254359ac1f1f1ca"
+        ]
+      ],
+      "selected_family": "Linear SVM",
+      "tuning": {
+        "Logistic Regression": {
+          "parameters": {
+            "classifier__C": 1.0,
+            "classifier__class_weight": "balanced",
+            "tfidf__analyzer": "word",
+            "tfidf__ngram_range": [
+              1,
+              2
+            ]
+          },
+          "mean_inner_macro_f1": 0.5841269841269842
+        },
+        "Multinomial Naive Bayes": {
+          "parameters": {
+            "classifier__alpha": 0.1,
+            "classifier__fit_prior": false,
+            "tfidf__analyzer": "char_wb",
+            "tfidf__ngram_range": [
+              2,
+              4
+            ],
+            "tfidf__token_pattern": null
+          },
+          "mean_inner_macro_f1": 0.48253968253968255
+        },
+        "Linear SVM": {
+          "parameters": {
+            "classifier__C": 0.1,
+            "classifier__class_weight": "balanced",
+            "tfidf__analyzer": "word",
+            "tfidf__ngram_range": [
+              1,
+              2
+            ]
+          },
+          "mean_inner_macro_f1": 0.6190476190476191
+        }
+      }
+    }
+  ],
+  "models": {
+    "Most Frequent": {
+      "accuracy": 0.1590909090909091,
+      "macro_precision": 0.03896103896103896,
+      "macro_recall": 0.12755102040816327,
+      "macro_f1": 0.05768486256291134,
+      "per_category": {
+        "Account Management": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 6
+        },
+        "Billing & Payments": {
+          "precision": 0.09090909090909091,
+          "recall": 0.14285714285714285,
+          "f1": 0.1111111111111111,
+          "support": 7
+        },
+        "Feature Request": {
+          "precision": 0.18181818181818182,
+          "recall": 0.75,
+          "f1": 0.2926829268292683,
+          "support": 8
+        },
+        "Onboarding & Setup": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "Performance & Downtime": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "SLA & Compliance": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "Technical Bug": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          1,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          6,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "Previous Linear SVM": {
+      "accuracy": 0.4772727272727273,
+      "macro_precision": 0.47545787545787543,
+      "macro_recall": 0.4498299319727891,
+      "macro_f1": 0.43766233766233764,
+      "per_category": {
+        "Account Management": {
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1": 0.25,
+          "support": 6
+        },
+        "Billing & Payments": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.75,
+          "support": 7
+        },
+        "Feature Request": {
+          "precision": 0.46153846153846156,
+          "recall": 0.75,
+          "f1": 0.5714285714285714,
+          "support": 8
+        },
+        "Onboarding & Setup": {
+          "precision": 0.2,
+          "recall": 0.2,
+          "f1": 0.2,
+          "support": 5
+        },
+        "Performance & Downtime": {
+          "precision": 0.3333333333333333,
+          "recall": 0.4,
+          "f1": 0.36363636363636365,
+          "support": 5
+        },
+        "SLA & Compliance": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 5
+        },
+        "Technical Bug": {
+          "precision": 0.5,
+          "recall": 0.375,
+          "f1": 0.42857142857142855,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          1,
+          2,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          3,
+          1,
+          3
+        ]
+      ]
+    },
+    "Logistic Regression": {
+      "accuracy": 0.5,
+      "macro_precision": 0.5023809523809524,
+      "macro_recall": 0.4784013605442177,
+      "macro_f1": 0.4676656676656677,
+      "per_category": {
+        "Account Management": {
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1": 0.25,
+          "support": 6
+        },
+        "Billing & Payments": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.75,
+          "support": 7
+        },
+        "Feature Request": {
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6,
+          "support": 8
+        },
+        "Onboarding & Setup": {
+          "precision": 0.16666666666666666,
+          "recall": 0.2,
+          "f1": 0.18181818181818182,
+          "support": 5
+        },
+        "Performance & Downtime": {
+          "precision": 0.3333333333333333,
+          "recall": 0.4,
+          "f1": 0.36363636363636365,
+          "support": 5
+        },
+        "SLA & Compliance": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666666,
+          "support": 5
+        },
+        "Technical Bug": {
+          "precision": 0.6,
+          "recall": 0.375,
+          "f1": 0.46153846153846156,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          1,
+          2,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          3,
+          1,
+          3
+        ]
+      ]
+    },
+    "Multinomial Naive Bayes": {
+      "accuracy": 0.4772727272727273,
+      "macro_precision": 0.423076923076923,
+      "macro_recall": 0.44387755102040816,
+      "macro_f1": 0.41929499072356213,
+      "per_category": {
+        "Account Management": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 6
+        },
+        "Billing & Payments": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.75,
+          "support": 7
+        },
+        "Feature Request": {
+          "precision": 0.46153846153846156,
+          "recall": 0.75,
+          "f1": 0.5714285714285714,
+          "support": 8
+        },
+        "Onboarding & Setup": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25,
+          "support": 5
+        },
+        "Performance & Downtime": {
+          "precision": 0.3333333333333333,
+          "recall": 0.4,
+          "f1": 0.36363636363636365,
+          "support": 5
+        },
+        "SLA & Compliance": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 5
+        },
+        "Technical Bug": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          2,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          4
+        ]
+      ]
+    },
+    "Linear SVM": {
+      "accuracy": 0.5,
+      "macro_precision": 0.4976190476190476,
+      "macro_recall": 0.46768707482993194,
+      "macro_f1": 0.45728715728715724,
+      "per_category": {
+        "Account Management": {
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1": 0.25,
+          "support": 6
+        },
+        "Billing & Payments": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.75,
+          "support": 7
+        },
+        "Feature Request": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1": 0.5454545454545454,
+          "support": 8
+        },
+        "Onboarding & Setup": {
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222222222222222,
+          "support": 5
+        },
+        "Performance & Downtime": {
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4,
+          "support": 5
+        },
+        "SLA & Compliance": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 5
+        },
+        "Technical Bug": {
+          "precision": 0.5714285714285714,
+          "recall": 0.5,
+          "f1": 0.5333333333333333,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          1,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          2,
+          1,
+          4
+        ]
+      ]
+    },
+    "Inner-selected family": {
+      "accuracy": 0.4772727272727273,
+      "macro_precision": 0.477891156462585,
+      "macro_recall": 0.4498299319727891,
+      "macro_f1": 0.4371263656977943,
+      "per_category": {
+        "Account Management": {
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1": 0.25,
+          "support": 6
+        },
+        "Billing & Payments": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.75,
+          "support": 7
+        },
+        "Feature Request": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1": 0.5454545454545454,
+          "support": 8
+        },
+        "Onboarding & Setup": {
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222222222222222,
+          "support": 5
+        },
+        "Performance & Downtime": {
+          "precision": 0.3333333333333333,
+          "recall": 0.4,
+          "f1": 0.36363636363636365,
+          "support": 5
+        },
+        "SLA & Compliance": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 5
+        },
+        "Technical Bug": {
+          "precision": 0.5,
+          "recall": 0.375,
+          "f1": 0.42857142857142855,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          1,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          3,
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "feature_comparison": {
+    "Logistic Regression": {
+      "word": {
+        "accuracy": 0.5,
+        "macro_precision": 0.5023809523809524,
+        "macro_recall": 0.4784013605442177,
+        "macro_f1": 0.4676656676656677,
+        "per_category": {
+          "Account Management": {
+            "precision": 0.5,
+            "recall": 0.16666666666666666,
+            "f1": 0.25,
+            "support": 6
+          },
+          "Billing & Payments": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8571428571428571,
+            "f1": 0.75,
+            "support": 7
+          },
+          "Feature Request": {
+            "precision": 0.5,
+            "recall": 0.75,
+            "f1": 0.6,
+            "support": 8
+          },
+          "Onboarding & Setup": {
+            "precision": 0.16666666666666666,
+            "recall": 0.2,
+            "f1": 0.18181818181818182,
+            "support": 5
+          },
+          "Performance & Downtime": {
+            "precision": 0.3333333333333333,
+            "recall": 0.4,
+            "f1": 0.36363636363636365,
+            "support": 5
+          },
+          "SLA & Compliance": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6666666666666666,
+            "support": 5
+          },
+          "Technical Bug": {
+            "precision": 0.6,
+            "recall": 0.375,
+            "f1": 0.46153846153846156,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            2,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            3,
+            1,
+            3
+          ]
+        ]
+      },
+      "char_wb": {
+        "accuracy": 0.4318181818181818,
+        "macro_precision": 0.42803030303030304,
+        "macro_recall": 0.4149659863945578,
+        "macro_f1": 0.40702161247274027,
+        "per_category": {
+          "Account Management": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333,
+            "support": 6
+          },
+          "Billing & Payments": {
+            "precision": 0.5,
+            "recall": 0.5714285714285714,
+            "f1": 0.5333333333333333,
+            "support": 7
+          },
+          "Feature Request": {
+            "precision": 0.45454545454545453,
+            "recall": 0.625,
+            "f1": 0.5263157894736842,
+            "support": 8
+          },
+          "Onboarding & Setup": {
+            "precision": 0.3333333333333333,
+            "recall": 0.2,
+            "f1": 0.25,
+            "support": 5
+          },
+          "Performance & Downtime": {
+            "precision": 0.5,
+            "recall": 0.6,
+            "f1": 0.5454545454545454,
+            "support": 5
+          },
+          "SLA & Compliance": {
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.2857142857142857,
+            "support": 5
+          },
+          "Technical Bug": {
+            "precision": 0.375,
+            "recall": 0.375,
+            "f1": 0.375,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            5,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            2,
+            1,
+            3
+          ]
+        ]
+      }
+    },
+    "Multinomial Naive Bayes": {
+      "word": {
+        "accuracy": 0.45454545454545453,
+        "macro_precision": 0.3938252223966509,
+        "macro_recall": 0.4260204081632653,
+        "macro_f1": 0.3978664192949907,
+        "per_category": {
+          "Account Management": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "Billing & Payments": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8571428571428571,
+            "f1": 0.75,
+            "support": 7
+          },
+          "Feature Request": {
+            "precision": 0.46153846153846156,
+            "recall": 0.75,
+            "f1": 0.5714285714285714,
+            "support": 8
+          },
+          "Onboarding & Setup": {
+            "precision": 0.2,
+            "recall": 0.2,
+            "f1": 0.2,
+            "support": 5
+          },
+          "Performance & Downtime": {
+            "precision": 0.3333333333333333,
+            "recall": 0.4,
+            "f1": 0.36363636363636365,
+            "support": 5
+          },
+          "SLA & Compliance": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1": 0.5,
+            "support": 5
+          },
+          "Technical Bug": {
+            "precision": 0.42857142857142855,
+            "recall": 0.375,
+            "f1": 0.4,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            2,
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            3,
+            1,
+            3
+          ]
+        ]
+      },
+      "char_wb": {
+        "accuracy": 0.4772727272727273,
+        "macro_precision": 0.4220779220779221,
+        "macro_recall": 0.4365646258503401,
+        "macro_f1": 0.4116025357511425,
+        "per_category": {
+          "Account Management": {
+            "precision": 0.3333333333333333,
+            "recall": 0.16666666666666666,
+            "f1": 0.2222222222222222,
+            "support": 6
+          },
+          "Billing & Payments": {
+            "precision": 0.5,
+            "recall": 0.7142857142857143,
+            "f1": 0.5882352941176471,
+            "support": 7
+          },
+          "Feature Request": {
+            "precision": 0.5,
+            "recall": 0.75,
+            "f1": 0.6,
+            "support": 8
+          },
+          "Onboarding & Setup": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "Performance & Downtime": {
+            "precision": 0.5,
+            "recall": 0.4,
+            "f1": 0.4444444444444444,
+            "support": 5
+          },
+          "SLA & Compliance": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1": 0.5,
+            "support": 5
+          },
+          "Technical Bug": {
+            "precision": 0.45454545454545453,
+            "recall": 0.625,
+            "f1": 0.5263157894736842,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            5
+          ]
+        ]
+      }
+    },
+    "Linear SVM": {
+      "word": {
+        "accuracy": 0.5,
+        "macro_precision": 0.4976190476190476,
+        "macro_recall": 0.46768707482993194,
+        "macro_f1": 0.45728715728715724,
+        "per_category": {
+          "Account Management": {
+            "precision": 0.5,
+            "recall": 0.16666666666666666,
+            "f1": 0.25,
+            "support": 6
+          },
+          "Billing & Payments": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8571428571428571,
+            "f1": 0.75,
+            "support": 7
+          },
+          "Feature Request": {
+            "precision": 0.42857142857142855,
+            "recall": 0.75,
+            "f1": 0.5454545454545454,
+            "support": 8
+          },
+          "Onboarding & Setup": {
+            "precision": 0.25,
+            "recall": 0.2,
+            "f1": 0.2222222222222222,
+            "support": 5
+          },
+          "Performance & Downtime": {
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4,
+            "support": 5
+          },
+          "SLA & Compliance": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1": 0.5,
+            "support": 5
+          },
+          "Technical Bug": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5,
+            "f1": 0.5333333333333333,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            2,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            2,
+            1,
+            4
+          ]
+        ]
+      },
+      "char_wb": {
+        "accuracy": 0.5681818181818182,
+        "macro_precision": 0.5837301587301588,
+        "macro_recall": 0.5568027210884354,
+        "macro_f1": 0.5626050420168067,
+        "per_category": {
+          "Account Management": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333,
+            "support": 6
+          },
+          "Billing & Payments": {
+            "precision": 0.5555555555555556,
+            "recall": 0.7142857142857143,
+            "f1": 0.625,
+            "support": 7
+          },
+          "Feature Request": {
+            "precision": 0.5555555555555556,
+            "recall": 0.625,
+            "f1": 0.5882352941176471,
+            "support": 8
+          },
+          "Onboarding & Setup": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1": 0.5,
+            "support": 5
+          },
+          "Performance & Downtime": {
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1": 0.6,
+            "support": 5
+          },
+          "SLA & Compliance": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6666666666666666,
+            "support": 5
+          },
+          "Technical Bug": {
+            "precision": 0.625,
+            "recall": 0.625,
+            "f1": 0.625,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            5,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            5
+          ]
+        ]
+      }
+    }
+  },
+  "candidate_grid": {
+    "Logistic Regression": [
+      {
+        "tfidf__analyzer": [
+          "word"
+        ],
+        "tfidf__ngram_range": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "classifier__C": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "classifier__class_weight": [
+          null,
+          "balanced"
+        ]
+      },
+      {
+        "tfidf__analyzer": [
+          "char_wb"
+        ],
+        "tfidf__ngram_range": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "tfidf__token_pattern": [
+          null
+        ],
+        "classifier__C": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "classifier__class_weight": [
+          null,
+          "balanced"
+        ]
+      }
+    ],
+    "Multinomial Naive Bayes": [
+      {
+        "tfidf__analyzer": [
+          "word"
+        ],
+        "tfidf__ngram_range": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "classifier__alpha": [
+          0.1,
+          0.5,
+          1.0
+        ],
+        "classifier__fit_prior": [
+          true,
+          false
+        ]
+      },
+      {
+        "tfidf__analyzer": [
+          "char_wb"
+        ],
+        "tfidf__ngram_range": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "tfidf__token_pattern": [
+          null
+        ],
+        "classifier__alpha": [
+          0.1,
+          0.5,
+          1.0
+        ],
+        "classifier__fit_prior": [
+          true,
+          false
+        ]
+      }
+    ],
+    "Linear SVM": [
+      {
+        "tfidf__analyzer": [
+          "word"
+        ],
+        "tfidf__ngram_range": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "classifier__C": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "classifier__class_weight": [
+          null,
+          "balanced"
+        ]
+      },
+      {
+        "tfidf__analyzer": [
+          "char_wb"
+        ],
+        "tfidf__ngram_range": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "tfidf__token_pattern": [
+          null
+        ],
+        "classifier__C": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "classifier__class_weight": [
+          null,
+          "balanced"
+        ]
+      }
+    ]
+  },
+  "selected_model": "Logistic Regression",
+  "final_grouped_tuning": {
+    "Logistic Regression": {
+      "parameters": {
+        "classifier__C": 10.0,
+        "classifier__class_weight": "balanced",
+        "tfidf__analyzer": "char_wb",
+        "tfidf__ngram_range": [
+          2,
+          4
+        ],
+        "tfidf__token_pattern": null
+      },
+      "mean_inner_macro_f1": 0.5272108843537414
+    },
+    "Multinomial Naive Bayes": {
+      "parameters": {
+        "classifier__alpha": 0.1,
+        "classifier__fit_prior": false,
+        "tfidf__analyzer": "char_wb",
+        "tfidf__ngram_range": [
+          3,
+          5
+        ],
+        "tfidf__token_pattern": null
+      },
+      "mean_inner_macro_f1": 0.49659863945578225
+    },
+    "Linear SVM": {
+      "parameters": {
+        "classifier__C": 1.0,
+        "classifier__class_weight": "balanced",
+        "tfidf__analyzer": "char_wb",
+        "tfidf__ngram_range": [
+          2,
+          4
+        ],
+        "tfidf__token_pattern": null
+      },
+      "mean_inner_macro_f1": 0.5166666666666666
+    }
+  },
+  "independent_test": {
+    "performed": false,
+    "reason": "The small, previously inspected workbook has too few independent groups per category for a useful separate test. Use a newly collected dataset."
+  },
+  "grouping_thresholds": {
+    "full_text_sequence_similarity": 0.8,
+    "shared_phrase_character_cosine": 0.42,
+    "shared_phrase_minimum_words": 6
+  },
+  "source": {
+    "filename": "support tickets dataset.xlsx",
+    "sha256": "52f7170f3fd8f0c05c16a20a5d9322843078a5d48e779b0d527776c51569cb4c"
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "openpyxl": "3.1.5",
+    "scikit-learn": "1.9.1"
+  }
+}

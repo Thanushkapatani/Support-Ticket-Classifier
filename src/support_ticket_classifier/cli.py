@@ -10,8 +10,9 @@ from zipfile import BadZipFile
 
 import joblib
 
-from .benchmark import benchmark_categories
 from .classifier import explore, load_tickets, predict, train_and_evaluate
+from .optimization import optimize_categories
+from .quality import prepare_quality
 from .workbook import audit_workbook, read_workbook
 
 
@@ -42,6 +43,11 @@ def main(argv: list[str] | None = None) -> int:
     train_parser.add_argument("--model", type=Path, required=True, help="Output model path")
     train_parser.add_argument("--seed", type=int, default=42, help="Evaluation split seed")
 
+    quality_parser = commands.add_parser("quality", help="Inspect and export cleaned workbook rows")
+    quality_parser.add_argument("dataset", type=Path, help="Source ticket workbook (.xlsx)")
+    quality_parser.add_argument("--cleaned", type=Path, required=True, help="Output CSV path")
+    quality_parser.add_argument("--report-dir", type=Path, required=True, help="Audit output directory")
+
     predict_parser = commands.add_parser("predict", help="Classify a ticket body")
     predict_parser.add_argument("--model", type=Path, required=True, help="Saved model path")
     predict_parser.add_argument("text", help="Ticket body")
@@ -50,6 +56,14 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "predict":
             result = {"category": predict(joblib.load(args.model), args.text)}
+        elif args.command == "quality":
+            if args.cleaned.resolve() == args.dataset.resolve() or args.cleaned.suffix.lower() != ".csv":
+                raise ValueError("Choose a separate .csv path for the cleaned dataset.")
+            from .reporting import write_quality
+
+            cleaned, inventory, pairs, result = prepare_quality(read_workbook(args.dataset))
+            result["source"] = _workbook_source(args.dataset)
+            write_quality(args.report_dir, args.cleaned, cleaned, inventory, pairs, result)
         else:
             is_workbook = args.dataset.suffix.lower() == ".xlsx"
             if args.report_dir and not is_workbook:
@@ -72,7 +86,9 @@ def main(argv: list[str] | None = None) -> int:
 
                     write_audit(args.report_dir, result)
             elif is_workbook:
-                model, result = benchmark_categories(tickets, seed=args.seed)
+                cleaned, _, _, quality = prepare_quality(tickets)
+                model, result = optimize_categories(cleaned, seed=args.seed)
+                result["grouping_thresholds"] = quality["thresholds"]
                 result["source"] = _workbook_source(args.dataset)
                 result["dependencies"] = {
                     name: version(name) for name in ("numpy", "pandas", "openpyxl", "scikit-learn")
