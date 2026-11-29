@@ -12,8 +12,12 @@ from zipfile import BadZipFile
 import joblib
 
 from .classifier import explore, load_tickets, predict, train_and_evaluate
+from .knowledge import KnowledgeBase
+from .llm import provider_from_env
 from .optimization import optimize_categories
 from .quality import prepare_quality
+from .resolution import resolve_ticket
+from .routing import RoutingRules
 from .triage import IMPACTS, AnalysisThresholds, PriorityContext, analyze_ticket
 from .triage_evaluation import audit_triage, evaluate_reviewed_priority
 from .workbook import audit_workbook, read_workbook
@@ -68,12 +72,18 @@ def main(argv: list[str] | None = None) -> int:
     predict_parser.add_argument("text", help="Ticket body")
 
     analysis = commands.add_parser("analyze", help="Analyze category, urgency, and sentiment")
-    analysis.add_argument("--model", type=Path, required=True, help="Saved category model path")
-    analysis.add_argument("--impact", choices=IMPACTS, default="unknown")
-    analysis.add_argument("--business-blocked", action=argparse.BooleanOptionalAction, default=None)
-    analysis.add_argument("--confirmed-security-incident", action=argparse.BooleanOptionalAction, default=None)
-    analysis.add_argument("--deadline-hours", type=float)
-    analysis.add_argument("text", help="Ticket body")
+    resolution = commands.add_parser("resolve", help="Draft a grounded resolution and recommend a queue")
+    resolution.add_argument("--knowledge", type=Path, help="Override the bundled knowledge JSON")
+    resolution.add_argument("--routing", type=Path, help="Override the bundled routing JSON")
+    resolution.add_argument("--minimum-knowledge-score", type=float, default=0.15)
+    resolution.add_argument("--use-llm", action="store_true", help="Explicitly request the configured provider")
+    for subparser in (analysis, resolution):
+        subparser.add_argument("--model", type=Path, required=True, help="Saved category model path")
+        subparser.add_argument("--impact", choices=IMPACTS, default="unknown")
+        subparser.add_argument("--business-blocked", action=argparse.BooleanOptionalAction, default=None)
+        subparser.add_argument("--confirmed-security-incident", action=argparse.BooleanOptionalAction, default=None)
+        subparser.add_argument("--deadline-hours", type=float)
+        subparser.add_argument("text", help="Ticket body")
 
     triage_audit = commands.add_parser("audit-triage", help="Audit workbook labels and triage coverage")
     triage_audit.add_argument("dataset", type=Path, help="Source ticket workbook (.xlsx)")
@@ -81,23 +91,31 @@ def main(argv: list[str] | None = None) -> int:
     priority_evaluation = commands.add_parser("evaluate-priority", help="Score rules against reviewed labels")
     priority_evaluation.add_argument("dataset", type=Path, help="Separate reviewed priority CSV")
 
-    for subparser in (analysis, triage_audit, priority_evaluation):
+    for subparser in (analysis, resolution, triage_audit, priority_evaluation):
         subparser.add_argument("--config", type=Path, help="JSON object overriding default thresholds")
 
     args = parser.parse_args(argv)
     try:
         if args.command == "predict":
             result = {"category": predict(joblib.load(args.model), args.text)}
-        elif args.command in {"analyze", "audit-triage", "evaluate-priority"}:
+        elif args.command in {"analyze", "resolve", "audit-triage", "evaluate-priority"}:
             thresholds = _load_thresholds(args.config)
-            if args.command == "analyze":
+            if args.command in {"analyze", "resolve"}:
                 context = PriorityContext(
                     impact=args.impact,
                     business_blocked=args.business_blocked,
                     deadline_hours=args.deadline_hours,
                     confirmed_security_incident=args.confirmed_security_incident,
                 )
-                result = analyze_ticket(joblib.load(args.model), args.text, context, thresholds)
+                model = joblib.load(args.model)
+                if args.command == "analyze":
+                    result = analyze_ticket(model, args.text, context, thresholds)
+                else:
+                    result = resolve_ticket(
+                        model, args.text, KnowledgeBase.load(args.knowledge), RoutingRules.load(args.routing),
+                        context=context, thresholds=thresholds, minimum_knowledge_score=args.minimum_knowledge_score,
+                        provider_factory=provider_from_env if args.use_llm else None,
+                    )
             elif args.command == "audit-triage":
                 result = audit_triage(read_workbook(args.dataset), thresholds)
                 result["source"] = _workbook_source(args.dataset)

@@ -78,3 +78,5 @@ The evaluator reports class support, accuracy, per-priority precision, recall an
 - **Why use different methods for each output?** Category has a consistent target, so the project learns from examples. Priority needs impact context and explainable escalation. VADER provides a starting point for tone without learning inconsistent workbook labels.
 - **Why keep confidence separate from raw probability?** A model can emit a large number from its scoring formula. Calibration requires testing whether similarly scored predictions are correct at the corresponding rate on independent data.
 - **Why send so many cases to review?** When someone says “urgent” without explaining the impact, the tool can highlight that evidence and ask a targeted question. The human triager can supply the information the text lacks.
+
+Continue with retrieval, prompts, hallucinations, and ticket routing in the [Phase 5 placement interview guide](RESOLUTION_AND_ROUTING.md#placement-interview-discussion).

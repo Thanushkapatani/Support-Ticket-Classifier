@@ -1,6 +1,6 @@
 # Intelligent Support Ticket Classifier & Auto-Resolver
 
-This portfolio project builds a support-ticket triage and resolution assistant in stages. The current phase combines category classification, explainable priority recommendations, and VADER sentiment analysis in one JSON response. [Project roadmap](PROJECT_ROADMAP.md)
+This portfolio project builds a support-ticket triage and resolution assistant in stages. The current phase adds grounded resolution drafts and routing recommendations to category, priority, and sentiment analysis. [Project roadmap](PROJECT_ROADMAP.md)
 
 ## Run the current phase
 
@@ -17,9 +17,12 @@ ticket-classifier train "support tickets dataset.xlsx" --model category.joblib -
 ticket-classifier analyze --model category.joblib --impact widespread \
   "The service is down for all our customers."
 ticket-classifier audit-triage "support tickets dataset.xlsx"
+ticket-classifier resolve --model category.joblib "Can you help us set up email-to-ticket conversion?"
 ```
 
 `explore` audits the workbook's columns. `quality` writes a cleaned CSV with source row references and review flags, plus template and similarity reports. `train` applies the same cleaning and grouping rules, compares models, and saves the pipeline chosen by grouped tuning. `analyze` returns category, priority, sentiment, and human-review reasons. `predict` still returns only the category. Supply a JSON file with `--config` to adjust thresholds. Load saved models you trust in the same dependency environment used for training.
+
+`resolve` looks up labeled demo articles and returns an editable draft, references, and a queue recommendation. Every draft requires human review. The default mode is offline. Optional OpenAI-compatible and Ollama adapters require explicit `--use-llm` and environment settings. Provider behavior is covered by mock tests. Live integration remains unverified. [Provider setup and interview guide](docs/RESOLUTION_AND_ROUTING.md)
 
 The CLI also accepts a UTF-8 CSV with `text` and `category` columns for its original holdout workflow. Use the workbook commands to reproduce the grouped evaluation.
 

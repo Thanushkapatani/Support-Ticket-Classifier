@@ -5,3 +5,6 @@ __pycache__/
 build/
 dist/
 *.joblib
+.env
+.env.*
+!.env.example

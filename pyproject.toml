@@ -14,6 +14,7 @@ dependencies = [
     "numpy>=1.24,<3",
     "openpyxl>=3.1,<4",
     "pandas>=2,<4",
+    "requests>=2.32,<3",
     "scikit-learn>=1.4,<2",
     "vaderSentiment==3.3.2",
 ]
@@ -23,3 +24,6 @@ ticket-classifier = "support_ticket_classifier.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+support_ticket_classifier = ["resources/*.json"]
