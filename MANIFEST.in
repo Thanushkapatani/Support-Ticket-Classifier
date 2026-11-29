@@ -1,0 +1,2 @@
+include data/sample_tickets.csv
+recursive-include tests test_*.py

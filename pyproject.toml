@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "support-ticket-classifier"
+version = "0.1.0"
+description = "Train and run a text classifier for customer support tickets."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "joblib>=1.3,<2",
+    "numpy>=1.24,<3",
+    "pandas>=2,<4",
+    "scikit-learn>=1.4,<2",
+]
+
+[project.scripts]
+ticket-classifier = "support_ticket_classifier.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
