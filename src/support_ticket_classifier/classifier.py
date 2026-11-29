@@ -61,6 +61,19 @@ def explore(tickets: pd.DataFrame) -> dict:
     }
 
 
+def text_pipeline(estimator, preprocessor=clean_text) -> Pipeline:
+    """Fit the text vocabulary together with the estimator to keep splits isolated."""
+    return Pipeline([
+        (
+            "tfidf",
+            TfidfVectorizer(
+                preprocessor=preprocessor, token_pattern=_TOKEN.pattern, ngram_range=(1, 2)
+            ),
+        ),
+        ("classifier", estimator),
+    ])
+
+
 def train_and_evaluate(tickets: pd.DataFrame, seed: int = 42) -> tuple[Pipeline, dict]:
     """Evaluate on a stratified holdout, then refit using all labeled tickets."""
     category_counts = tickets["category"].value_counts()
@@ -79,15 +92,7 @@ def train_and_evaluate(tickets: pd.DataFrame, seed: int = 42) -> tuple[Pipeline,
 
     training = tickets.iloc[train_indices]
     holdout = tickets.iloc[test_indices]
-    model = Pipeline([
-        (
-            "tfidf",
-            TfidfVectorizer(
-                preprocessor=clean_text, token_pattern=_TOKEN.pattern, ngram_range=(1, 2)
-            ),
-        ),
-        ("classifier", LogisticRegression(class_weight="balanced", max_iter=1000)),
-    ])
+    model = text_pipeline(LogisticRegression(class_weight="balanced", max_iter=1000))
     model.fit(training["text"], training["category"])
     predicted = model.predict(holdout["text"])
     labels = sorted(category_counts.index)

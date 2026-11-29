@@ -1,34 +1,40 @@
-# Support Ticket Classifier
+# Intelligent Support Ticket Classifier & Auto-Resolver
 
-Train a text classifier to route customer support tickets into categories. The project includes a synthetic example dataset and a command-line interface for exploring data, evaluating a model, and classifying new tickets.
+This portfolio project builds a support-ticket triage and resolution assistant in stages. The current phase trains a category classifier on the repository workbook and publishes the data audit, model comparison, and confusion matrix. The remaining features are tracked in the [project roadmap](PROJECT_ROADMAP.md).
 
-## Quick start
+## Run the current phase
 
-Use Python 3.10 or newer. Run these commands from the repository root.
+Use Python 3.10 or newer and run the commands from the repository root. The checked-in benchmark ran on Python 3.12 with seed 42. The [benchmark JSON](docs/results/model-comparison.json) records the workbook fingerprint and dependency versions.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install .
-ticket-classifier explore data/sample_tickets.csv
-ticket-classifier train data/sample_tickets.csv --model tickets.joblib
-ticket-classifier predict --model tickets.joblib "I forgot my password and cannot sign in"
+python -m pip install -e .
+
+ticket-classifier explore "support tickets dataset.xlsx" --report-dir docs/results
+ticket-classifier train "support tickets dataset.xlsx" --model category.joblib --report-dir docs/results
+ticket-classifier predict --model category.joblib "My invoice shows the wrong amount"
 ```
 
-The prediction command returns a JSON object with a `category` field. Load only model files you trust and use the same dependency versions for training and prediction.
+`explore` audits the `Support Tickets Dataset` sheet. `train` prints the benchmark and saves the selected pipeline. `predict` accepts one ticket body and returns a JSON object with a `category` field. Each report command writes JSON and PNGs when given `--report-dir`. Load model files you trust in the same dependency environment used for training.
 
-## Training data and evaluation
+The CLI also accepts a UTF-8 CSV with `text` and `category` columns for its original holdout workflow. Use the workbook commands to reproduce the portfolio benchmark.
 
-The UTF-8 training CSV needs `text` and `category` columns. Each record needs ticket text containing at least one word and a nonempty category. Training requires at least two categories with at least two tickets each. The bundled CSV has 75 synthetic tickets across account access, billing, shipping, subscription, and technical support.
+## What the workbook shows
 
-The classifier strips HTML tags and URLs, normalizes whitespace and case, and uses TF-IDF word unigrams and bigrams with logistic regression that weights categories inversely by their frequency. Training reserves approximately one quarter of each category for evaluation, with at least one ticket from each category in both partitions. The JSON report includes holdout accuracy, macro F1, per-category metrics, and accuracy for a most-frequent-category baseline. Use `--seed` to change the split. After evaluation, the command refits on the full dataset and saves the model.
+The workbook has **500 rows, 24 columns, and seven category labels**. The category counts range from 57 to 90 rows, but repeated text leaves **44 distinct ticket templates**, with five to eight per category. Every subject begins with its subcategory, which in turn identifies the category. The classifier therefore uses the ticket body alone.
 
-The sample dataset supports a local demonstration. Evaluate a model with representative labeled tickets from your support workflow to measure its performance in that workflow.
+The **linear SVM** correctly classified 24 of 44 templates across five stratified folds, reaching **54.5% accuracy** and **0.486 macro F1**. The most-frequent baseline reached 11.4% accuracy. The score comes from the same cross-validation used to select the model. Performance on independent support tickets and any effect on resolution time remain unmeasured.
+
+Priority and sentiment labels are populated, but identical ticket bodies regularly have different labels. The current phase audits those fields and leaves their prediction to later PRs. The **60% reduction in mean time to resolution** is a project objective.
+
+- [Data audit, feature inventory, modeling decisions, and results](docs/WORKBOOK_ANALYSIS.md)
+- [Remaining implementation phases](PROJECT_ROADMAP.md)
 
 ## Build and test
 
 ```bash
-python -m pip install -e . build
+python -m pip install build
 python -m build
 python -m unittest discover -s tests -v
 ```

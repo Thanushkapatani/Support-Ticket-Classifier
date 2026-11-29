@@ -1,2 +1,3 @@
-include data/sample_tickets.csv
+include PROJECT_ROADMAP.md
+recursive-include docs *.md *.json *.png
 recursive-include tests test_*.py
