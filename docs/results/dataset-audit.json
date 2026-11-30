@@ -1,0 +1,246 @@
+{
+  "sheet": "Support Tickets Dataset",
+  "rows": 500,
+  "columns": {
+    "Ticket ID": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 500
+    },
+    "Created Date": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 500
+    },
+    "Resolved Date": {
+      "dtype": "str",
+      "missing": 242,
+      "distinct_nonmissing": 258
+    },
+    "Resolution Time (hrs)": {
+      "dtype": "float64",
+      "missing": 242,
+      "distinct_nonmissing": 181
+    },
+    "Client Name": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 30
+    },
+    "Client Tier": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 4
+    },
+    "Plan": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 5
+    },
+    "Channel": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 6
+    },
+    "Product Area": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 6
+    },
+    "Subject": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 274
+    },
+    "Ticket Body": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 174
+    },
+    "Category (Label)": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 7
+    },
+    "Subcategory": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 36
+    },
+    "AI Predicted Category": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 7
+    },
+    "AI Confidence Score": {
+      "dtype": "float64",
+      "missing": 0,
+      "distinct_nonmissing": 28
+    },
+    "Priority": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 4
+    },
+    "Sentiment": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 5
+    },
+    "Status": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 5
+    },
+    "Assigned Agent": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 8
+    },
+    "Resolution Note": {
+      "dtype": "str",
+      "missing": 242,
+      "distinct_nonmissing": 102
+    },
+    "Auto-Resolved by AI": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 2
+    },
+    "CSAT Score (1-5)": {
+      "dtype": "float64",
+      "missing": 242,
+      "distinct_nonmissing": 5
+    },
+    "Tags": {
+      "dtype": "str",
+      "missing": 0,
+      "distinct_nonmissing": 247
+    },
+    "Internal Notes": {
+      "dtype": "str",
+      "missing": 404,
+      "distinct_nonmissing": 1
+    }
+  },
+  "duplicate_rows_after_blank_normalization": 0,
+  "duplicate_exact_ticket_bodies": 326,
+  "distinct_exact_ticket_bodies": 174,
+  "rows_with_usable_text": 500,
+  "distinct_text_templates": 44,
+  "normalized_words_per_ticket": {
+    "min": 12,
+    "median": 16.0,
+    "max": 22
+  },
+  "normalized_word_counts": {
+    "12": 4,
+    "13": 5,
+    "14": 24,
+    "15": 82,
+    "16": 164,
+    "17": 128,
+    "18": 34,
+    "19": 51,
+    "22": 8
+  },
+  "labels": {
+    "Category (Label)": {
+      "row_counts": {
+        "Account Management": 71,
+        "Billing & Payments": 71,
+        "Feature Request": 57,
+        "Onboarding & Setup": 79,
+        "Performance & Downtime": 72,
+        "SLA & Compliance": 90,
+        "Technical Bug": 60
+      },
+      "usable_labeled_rows": 500,
+      "distinct_templates_per_label": {
+        "Account Management": 6,
+        "Billing & Payments": 7,
+        "Feature Request": 8,
+        "Onboarding & Setup": 5,
+        "Performance & Downtime": 5,
+        "SLA & Compliance": 5,
+        "Technical Bug": 8
+      },
+      "exact_body_label_conflicts": {
+        "groups": 0,
+        "rows": 0
+      },
+      "template_label_conflicts": {
+        "groups": 0,
+        "rows": 0
+      }
+    },
+    "Priority": {
+      "row_counts": {
+        "Critical": 97,
+        "High": 150,
+        "Low": 85,
+        "Medium": 168
+      },
+      "usable_labeled_rows": 500,
+      "distinct_templates_per_label": {
+        "Critical": 29,
+        "High": 40,
+        "Low": 32,
+        "Medium": 44
+      },
+      "exact_body_label_conflicts": {
+        "groups": 43,
+        "rows": 361
+      },
+      "template_label_conflicts": {
+        "groups": 44,
+        "rows": 500
+      }
+    },
+    "Sentiment": {
+      "row_counts": {
+        "Frustrated": 92,
+        "Negative": 160,
+        "Neutral": 88,
+        "Positive": 16,
+        "Urgent": 144
+      },
+      "usable_labeled_rows": 500,
+      "distinct_templates_per_label": {
+        "Frustrated": 29,
+        "Negative": 44,
+        "Neutral": 35,
+        "Positive": 15,
+        "Urgent": 39
+      },
+      "exact_body_label_conflicts": {
+        "groups": 45,
+        "rows": 365
+      },
+      "template_label_conflicts": {
+        "groups": 44,
+        "rows": 500
+      }
+    }
+  },
+  "leakage_checks": {
+    "duplicate_nonmissing_ticket_ids": 0,
+    "subject_prefix_matches_subcategory_rows": 500,
+    "Subcategory": {
+      "labeled_rows": 500,
+      "values": 36,
+      "values_mapping_to_one_category": 36,
+      "max_distinct_values_per_category": 6
+    },
+    "AI Predicted Category": {
+      "labeled_rows": 500,
+      "values": 7,
+      "values_mapping_to_one_category": 7,
+      "max_distinct_values_per_category": 1
+    }
+  },
+  "source": {
+    "filename": "support tickets dataset.xlsx",
+    "sha256": "52f7170f3fd8f0c05c16a20a5d9322843078a5d48e779b0d527776c51569cb4c"
+  }
+}

@@ -1,0 +1,7 @@
+include .env.example
+include .streamlit/config.toml
+include PROJECT_ROADMAP.md
+include data/cleaned_tickets.csv
+include data/evaluation/support_sentiment.csv
+recursive-include docs *.md *.json *.png *.csv
+recursive-include tests test_*.py

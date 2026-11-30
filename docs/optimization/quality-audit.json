@@ -1,0 +1,60 @@
+{
+  "source_records": 500,
+  "rows_without_usable_text": 0,
+  "duplicate_full_rows": 0,
+  "distinct_raw_bodies": 174,
+  "exact_body_repeat_rows": 326,
+  "distinct_templates": 44,
+  "templates_with_multiple_raw_bodies": 16,
+  "extra_distinct_bodies_absorbed_by_normalization": 130,
+  "template_pairs_screened": 946,
+  "thresholds": {
+    "full_text_sequence_similarity": 0.8,
+    "shared_phrase_character_cosine": 0.42,
+    "shared_phrase_minimum_words": 6
+  },
+  "near_duplicate_candidates": [
+    {
+      "first": "T-249f7a86653265d5",
+      "second": "T-4d9d5b0a45ac572d",
+      "sequence_similarity": 0.5572139303482587,
+      "character_cosine": 0.5313867933652165,
+      "shared_phrase_words": 6,
+      "grouping_reason": "shared long phrase and character overlap"
+    }
+  ],
+  "validation_groups": 43,
+  "multi_template_validation_groups": 1,
+  "category_training_eligible_rows": 500,
+  "rows_marked_for_label_review": 500,
+  "label_conflicts": {
+    "category": {
+      "exact_bodies": 0,
+      "exact_body_rows": 0,
+      "templates": 0,
+      "template_rows": 0,
+      "validation_groups": 1,
+      "validation_group_rows": 30
+    },
+    "priority": {
+      "exact_bodies": 43,
+      "exact_body_rows": 361,
+      "templates": 44,
+      "template_rows": 500,
+      "validation_groups": 43,
+      "validation_group_rows": 500
+    },
+    "sentiment": {
+      "exact_bodies": 45,
+      "exact_body_rows": 365,
+      "templates": 44,
+      "template_rows": 500,
+      "validation_groups": 43,
+      "validation_group_rows": 500
+    }
+  },
+  "source": {
+    "filename": "support tickets dataset.xlsx",
+    "sha256": "52f7170f3fd8f0c05c16a20a5d9322843078a5d48e779b0d527776c51569cb4c"
+  }
+}

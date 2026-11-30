@@ -1,0 +1,505 @@
+{
+  "protocol": "Stratified cross-validation on distinct normalized ticket body templates",
+  "raw_workbook_rows": 500,
+  "evaluated_templates": 44,
+  "folds": 5,
+  "fold_sizes": [
+    9,
+    9,
+    9,
+    9,
+    8
+  ],
+  "seed": 42,
+  "categories": [
+    "Account Management",
+    "Billing & Payments",
+    "Feature Request",
+    "Onboarding & Setup",
+    "Performance & Downtime",
+    "SLA & Compliance",
+    "Technical Bug"
+  ],
+  "templates_per_category": {
+    "Account Management": 6,
+    "Billing & Payments": 7,
+    "Feature Request": 8,
+    "Onboarding & Setup": 5,
+    "Performance & Downtime": 5,
+    "SLA & Compliance": 5,
+    "Technical Bug": 8
+  },
+  "selected_model": "Linear SVM",
+  "models": {
+    "Most Frequent": {
+      "accuracy": 0.11363636363636363,
+      "macro_precision": 0.04855275443510738,
+      "macro_recall": 0.09183673469387754,
+      "macro_f1": 0.0626923076923077,
+      "per_category": {
+        "Account Management": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 6
+        },
+        "Billing & Payments": {
+          "precision": 0.1111111111111111,
+          "recall": 0.14285714285714285,
+          "f1": 0.125,
+          "support": 7
+        },
+        "Feature Request": {
+          "precision": 0.1111111111111111,
+          "recall": 0.25,
+          "f1": 0.15384615384615385,
+          "support": 8
+        },
+        "Onboarding & Setup": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "Performance & Downtime": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "SLA & Compliance": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "Technical Bug": {
+          "precision": 0.11764705882352941,
+          "recall": 0.25,
+          "f1": 0.16,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          4,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          4,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    "Logistic Regression": {
+      "accuracy": 0.5227272727272727,
+      "macro_precision": 0.4787157287157286,
+      "macro_recall": 0.48554421768707484,
+      "macro_f1": 0.472671875767851,
+      "per_category": {
+        "Account Management": {
+          "precision": 0.25,
+          "recall": 0.16666666666666666,
+          "f1": 0.2,
+          "support": 6
+        },
+        "Billing & Payments": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.75,
+          "support": 7
+        },
+        "Feature Request": {
+          "precision": 0.5454545454545454,
+          "recall": 0.75,
+          "f1": 0.631578947368421,
+          "support": 8
+        },
+        "Onboarding & Setup": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25,
+          "support": 5
+        },
+        "Performance & Downtime": {
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222222222222222,
+          "support": 5
+        },
+        "SLA & Compliance": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666666,
+          "support": 5
+        },
+        "Technical Bug": {
+          "precision": 0.5555555555555556,
+          "recall": 0.625,
+          "f1": 0.5882352941176471,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          1,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          6,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          5
+        ]
+      ]
+    },
+    "Complement Naive Bayes": {
+      "accuracy": 0.5,
+      "macro_precision": 0.4957792207792208,
+      "macro_recall": 0.473639455782313,
+      "macro_f1": 0.46706349206349207,
+      "per_category": {
+        "Account Management": {
+          "precision": 0.6666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.4444444444444444,
+          "support": 6
+        },
+        "Billing & Payments": {
+          "precision": 0.5454545454545454,
+          "recall": 0.8571428571428571,
+          "f1": 0.6666666666666666,
+          "support": 7
+        },
+        "Feature Request": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666666,
+          "support": 8
+        },
+        "Onboarding & Setup": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25,
+          "support": 5
+        },
+        "Performance & Downtime": {
+          "precision": 0.2,
+          "recall": 0.2,
+          "f1": 0.2,
+          "support": 5
+        },
+        "SLA & Compliance": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666666,
+          "support": 5
+        },
+        "Technical Bug": {
+          "precision": 0.375,
+          "recall": 0.375,
+          "f1": 0.375,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          1,
+          3
+        ]
+      ]
+    },
+    "Linear SVM": {
+      "accuracy": 0.5454545454545454,
+      "macro_precision": 0.49603174603174605,
+      "macro_recall": 0.5034013605442177,
+      "macro_f1": 0.48562091503267973,
+      "per_category": {
+        "Account Management": {
+          "precision": 0.3333333333333333,
+          "recall": 0.16666666666666666,
+          "f1": 0.2222222222222222,
+          "support": 6
+        },
+        "Billing & Payments": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.75,
+          "support": 7
+        },
+        "Feature Request": {
+          "precision": 0.5833333333333334,
+          "recall": 0.875,
+          "f1": 0.7,
+          "support": 8
+        },
+        "Onboarding & Setup": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25,
+          "support": 5
+        },
+        "Performance & Downtime": {
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222222222222222,
+          "support": 5
+        },
+        "SLA & Compliance": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666666,
+          "support": 5
+        },
+        "Technical Bug": {
+          "precision": 0.5555555555555556,
+          "recall": 0.625,
+          "f1": 0.5882352941176471,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          1,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          5
+        ]
+      ]
+    }
+  },
+  "source": {
+    "filename": "support tickets dataset.xlsx",
+    "sha256": "52f7170f3fd8f0c05c16a20a5d9322843078a5d48e779b0d527776c51569cb4c"
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "openpyxl": "3.1.5",
+    "scikit-learn": "1.9.1"
+  }
+}

@@ -1,0 +1,37 @@
+id,sentiment,text,review_note
+N01,negative,I was charged twice for the same payment and have had no response for three days. Please help urgently. Thank you.,Active duplicate payment plus a delay outweigh courtesy.
+N02,negative,I paid twice for one order. It has been 72 hours with no answer. I would appreciate an update ASAP.,Unresolved financial error and unanswered follow-up.
+N03,negative,The system is down for all of our users and the team cannot work. Please help.,Active widespread outage despite a polite request.
+N04,negative,Checkout keeps crashing when I submit an order. The last two attempts failed.,Repeated functional failure.
+N05,negative,"Great, another invoice that charges me twice. I wish this would stop.",Sarcasm and a repeated billing complaint.
+N06,negative,"I liked the previous release, but I still cannot sign in after the update.",Current access problem dominates past praise.
+N07,negative,Our backup files disappeared during the upgrade. This is unacceptable.,Data loss and explicit dissatisfaction.
+N08,negative,I have been waiting three days and nobody has responded. Please help.,Active delay despite courtesy.
+N09,negative,I was promised an update yesterday. There is still no reply.,Missed follow-up and ongoing frustration.
+N10,negative,The new export freezes every time. I am frustrated that the last fix did not work.,Ongoing failure and explicit frustration.
+N11,negative,"Your agent was kind, but the duplicate charge remains on my statement.",Unresolved billing problem dominates praise.
+N12,negative,I cannot complete payroll because the integration fails every time. This is urgent.,Business blockage and explicit urgency.
+U01,neutral,Where can I find a copy of last month's invoice?,Routine informational request.
+U02,neutral,Please send me the text of the notice attached to ticket 138.,Factual request without an outcome or complaint.
+U03,neutral,The maintenance window is scheduled for Monday from 02:00 to 03:00.,Planned event provided as a fact.
+U04,neutral,The new export has four columns and a date field.,Plain product description.
+U05,neutral,What happens if my card is charged twice?,Hypothetical question. No actual duplicate payment is reported.
+U06,neutral,Can our administrators configure email-to-ticket conversion?,Capability question without evaluative language.
+U07,neutral,Is status information available in the API?,Factual request about an API.
+U08,neutral,The endpoint is listed as /v2/reports in version 4.2.,Factual version and endpoint report.
+U09,neutral,Please record that the account has two active users.,Routine administrative instruction.
+U10,neutral,How do I change the billing contact on this account?,Routine account workflow request.
+U11,neutral,The expected processing window is three days. Is that correct?,Expected duration rather than an elapsed wait without reply.
+U12,neutral,Can you confirm whether our plan includes a monthly usage report?,Informational plan question.
+P01,positive,You reversed the duplicate charge and everything now looks correct. Thank you!,The adverse issue was resolved and gratitude is explicit.
+P02,positive,The team replied after three days and fixed the problem. I really appreciate the follow-up.,Past delay followed by successful resolution and gratitude.
+P03,positive,I love the new dashboard. The reports are much easier to read now.,Explicit praise and improvement.
+P04,positive,Thank you for the clear instructions. The email import works perfectly.,Gratitude and confirmed working flow.
+P05,positive,Our users can sign in again. Excellent work from the support team.,Recovered service and direct praise.
+P06,positive,The new billing page is a big improvement. Nice job!,Explicit praise without an unresolved complaint.
+P07,positive,The export worked on the first try this morning. That was very helpful.,Successful outcome and appreciation.
+P08,positive,I appreciate how quickly you made the report available.,Direct gratitude for speed.
+P09,positive,"We were double charged, but you refunded us and fixed the account. Thank you so much.",Resolved billing error with positive closing tone.
+P10,positive,"I thought the setup would be difficult, but your instructions made it simple. Thank you.",Past concern followed by a successful experience.
+P11,positive,The issue is fixed now and I am happy with the response.,Explicit resolution and happiness.
+P12,positive,Great support. I received the confirmation right away and everything worked.,Praise and positive completed outcome.

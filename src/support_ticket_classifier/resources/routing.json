@@ -1,0 +1,14 @@
+{
+  "departments": {
+    "Account Management": "Account Support",
+    "Billing & Payments": "Billing Support",
+    "Feature Request": "Product Feedback",
+    "Onboarding & Setup": "Customer Onboarding",
+    "Performance & Downtime": "Service Operations",
+    "SLA & Compliance": "Compliance Support",
+    "Technical Bug": "Technical Support"
+  },
+  "review_queue": "Manual Triage",
+  "critical_queue": "Incident Review",
+  "review_priorities": ["critical"]
+}

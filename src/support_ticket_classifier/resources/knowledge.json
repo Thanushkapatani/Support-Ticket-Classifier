@@ -1,0 +1,99 @@
+[
+  {
+    "id": "DEMO-BILLING-01",
+    "title": "Review an invoice or payment discrepancy",
+    "category": "Billing & Payments",
+    "status": "demonstration",
+    "keywords": ["invoice", "billing", "charged twice", "duplicate charge", "refund", "payment", "receipt"],
+    "strong_keywords": ["duplicate payment", "duplicate charge", "paid twice", "billed twice", "charged twice", "duplicate debit", "payment taken twice"],
+    "customer_intro": "I can help gather the details needed to review the billing issue.",
+    "agent_note": "Compare the report with an authorized billing record before discussing charges, credits, or refunds.",
+    "steps": {
+      "compare": "Compare the transaction date and amount against the invoice or receipt you can access.",
+      "reference": "Share the invoice reference or masked transaction reference. Keep full card details out of the ticket.",
+      "duplicates": "If you see two entries, note whether each is pending or posted."
+    }
+  },
+  {
+    "id": "DEMO-ACCOUNT-01",
+    "title": "Collect sign-in and account access details",
+    "category": "Account Management",
+    "status": "demonstration",
+    "keywords": ["sign in", "sign-in", "login", "log in", "password", "account access", "locked out", "two factor", "2fa"],
+    "customer_intro": "I can help narrow down what is preventing access to your account.",
+    "agent_note": "Use the approved identity verification process before considering account or authentication changes.",
+    "steps": {
+      "error": "Note the on-screen error and the point in the sign-in flow where it occurs.",
+      "official": "If your usual sign-in page offers account recovery, use that option from your normally trusted site.",
+      "credentials": "Share the timestamp and error message with secrets removed. Keep passwords and verification codes private."
+    }
+  },
+  {
+    "id": "DEMO-TECHNICAL-01",
+    "title": "Collect diagnostics for an application error",
+    "category": "Technical Bug",
+    "status": "demonstration",
+    "keywords": ["error", "crash", "crashes", "bug", "export", "broken", "authentication token", "api"],
+    "customer_intro": "I can help collect the details needed to investigate the application issue.",
+    "agent_note": "Use the supplied reproduction details to check the appropriate product logs through an authorized workflow.",
+    "steps": {
+      "reproduce": "Share the steps that led to the issue and what you expected to happen.",
+      "environment": "Include the app or browser version and when you first noticed the issue.",
+      "identifier": "If the app shows an error code or request ID, include it with sensitive values removed."
+    }
+  },
+  {
+    "id": "DEMO-OUTAGE-01",
+    "title": "Document an outage or performance problem",
+    "category": "Performance & Downtime",
+    "status": "demonstration",
+    "keywords": ["down", "outage", "offline", "unavailable", "slow", "timeout", "timing out", "api calls", "latency", "load times", "errors"],
+    "customer_intro": "I understand that service availability or performance is affected. The details below will help with triage.",
+    "agent_note": "Check approved incident channels and establish impact before communicating incident status or recovery estimates.",
+    "steps": {
+      "scope": "Tell us which service is affected and whether the impact is limited to one user, one team, or more users.",
+      "time": "Share when the issue started, including the time zone, and whether it is continuous or intermittent.",
+      "example": "Provide an example error code or request reference with sensitive values removed."
+    }
+  },
+  {
+    "id": "DEMO-SETUP-01",
+    "title": "Gather setup, import, or migration requirements",
+    "category": "Onboarding & Setup",
+    "status": "demonstration",
+    "keywords": ["setup", "set up", "onboarding", "migration", "migrating", "import", "configure", "configuration", "email to ticket", "email-to-ticket"],
+    "customer_intro": "I can help narrow down the setup question once I understand the goal and where you are blocked.",
+    "agent_note": "Verify product prerequisites and the correct setup instructions through approved guidance before suggesting changes.",
+    "steps": {
+      "goal": "Tell us what you want to set up and which step is blocking you.",
+      "source": "For a migration, describe the source system and the kind of data you need to move.",
+      "error": "Share any visible error message with account identifiers and credentials removed."
+    }
+  },
+  {
+    "id": "DEMO-FEATURE-01",
+    "title": "Capture a product feature request",
+    "category": "Feature Request",
+    "status": "demonstration",
+    "keywords": ["feature", "feature request", "please add", "could you add", "can you add", "would be helpful", "would love", "dark mode", "custom column"],
+    "customer_intro": "Thank you for describing an improvement you would like to see.",
+    "agent_note": "Capture the use case for product review and keep roadmap or delivery commitments out of the response.",
+    "steps": {
+      "workflow": "Describe the task you are trying to accomplish and how you handle it today.",
+      "value": "Explain how the requested change would help and who would use it."
+    }
+  },
+  {
+    "id": "DEMO-COMPLIANCE-01",
+    "title": "Collect details for a compliance or SLA inquiry",
+    "category": "SLA & Compliance",
+    "status": "demonstration",
+    "keywords": ["sla", "compliance", "gdpr", "audit", "audit log", "data residency", "data processing agreement", "dpa", "service level"],
+    "customer_intro": "I can gather the details a specialist needs to review your compliance or service-level question.",
+    "agent_note": "Have the authorized legal, compliance, or service owner verify terms and commitments before any response.",
+    "steps": {
+      "scope": "Describe the requirement, the affected service, and any relevant deadline.",
+      "reference": "Provide a non-sensitive request or incident reference if you have one."
+    }
+  }
+]
