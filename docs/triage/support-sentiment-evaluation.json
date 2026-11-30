@@ -1,0 +1,474 @@
+{
+  "dataset": {
+    "name": "support_sentiment.csv",
+    "sha256": "eab8541857835ccc36f6552d6b3058d7584bd9ac9040fd8f6e27ecc1402dcfeb",
+    "cases": 36
+  },
+  "label_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "transformer": {
+    "repository": "Xenova/twitter-roberta-base-sentiment-latest",
+    "onnx_sha256": "046f7e4cc46b399558fa9b2de966f6b0d42c69e4b01f582bfb4099b01a0bb5d7",
+    "revision": "f3ec4d0925f90c3ca7ee7814f52d6ee7cf180445"
+  },
+  "metrics": {
+    "vader": {
+      "accuracy": 0.7222222222222222,
+      "macro_precision": 0.8015873015873017,
+      "macro_recall": 0.7222222222222223,
+      "macro_f1": 0.7133237133237132,
+      "per_category": {
+        "negative": {
+          "precision": 0.8333333333333334,
+          "recall": 0.4166666666666667,
+          "f1": 0.5555555555555556,
+          "support": 12
+        },
+        "neutral": {
+          "precision": 1,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 12
+        },
+        "positive": {
+          "precision": 0.5714285714285714,
+          "recall": 1,
+          "f1": 0.7272727272727273,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          7
+        ],
+        [
+          1,
+          9,
+          2
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ]
+    },
+    "support_offline": {
+      "accuracy": 0.8611111111111112,
+      "macro_precision": 0.8863636363636364,
+      "macro_recall": 0.8611111111111112,
+      "macro_f1": 0.8612836438923396,
+      "per_category": {
+        "negative": {
+          "precision": 0.9090909090909091,
+          "recall": 0.8333333333333334,
+          "f1": 0.8695652173913043,
+          "support": 12
+        },
+        "neutral": {
+          "precision": 1,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 12
+        },
+        "positive": {
+          "precision": 0.75,
+          "recall": 1,
+          "f1": 0.8571428571428571,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          2
+        ],
+        [
+          1,
+          9,
+          2
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ]
+    },
+    "roberta_onnx": {
+      "accuracy": 1,
+      "macro_precision": 1,
+      "macro_recall": 1,
+      "macro_f1": 1,
+      "per_category": {
+        "negative": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 12
+        },
+        "neutral": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 12
+        },
+        "positive": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "N01",
+      "label": "negative",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "negative",
+        "roberta_onnx": "negative"
+      }
+    },
+    {
+      "id": "N02",
+      "label": "negative",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "negative",
+        "roberta_onnx": "negative"
+      }
+    },
+    {
+      "id": "N03",
+      "label": "negative",
+      "predictions": {
+        "vader": "negative",
+        "support_offline": "negative",
+        "roberta_onnx": "negative"
+      }
+    },
+    {
+      "id": "N04",
+      "label": "negative",
+      "predictions": {
+        "vader": "negative",
+        "support_offline": "negative",
+        "roberta_onnx": "negative"
+      }
+    },
+    {
+      "id": "N05",
+      "label": "negative",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "negative",
+        "roberta_onnx": "negative"
+      }
+    },
+    {
+      "id": "N06",
+      "label": "negative",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "negative"
+      }
+    },
+    {
+      "id": "N07",
+      "label": "negative",
+      "predictions": {
+        "vader": "negative",
+        "support_offline": "negative",
+        "roberta_onnx": "negative"
+      }
+    },
+    {
+      "id": "N08",
+      "label": "negative",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "negative",
+        "roberta_onnx": "negative"
+      }
+    },
+    {
+      "id": "N09",
+      "label": "negative",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "negative"
+      }
+    },
+    {
+      "id": "N10",
+      "label": "negative",
+      "predictions": {
+        "vader": "negative",
+        "support_offline": "negative",
+        "roberta_onnx": "negative"
+      }
+    },
+    {
+      "id": "N11",
+      "label": "negative",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "negative",
+        "roberta_onnx": "negative"
+      }
+    },
+    {
+      "id": "N12",
+      "label": "negative",
+      "predictions": {
+        "vader": "negative",
+        "support_offline": "negative",
+        "roberta_onnx": "negative"
+      }
+    },
+    {
+      "id": "U01",
+      "label": "neutral",
+      "predictions": {
+        "vader": "neutral",
+        "support_offline": "neutral",
+        "roberta_onnx": "neutral"
+      }
+    },
+    {
+      "id": "U02",
+      "label": "neutral",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "neutral"
+      }
+    },
+    {
+      "id": "U03",
+      "label": "neutral",
+      "predictions": {
+        "vader": "neutral",
+        "support_offline": "neutral",
+        "roberta_onnx": "neutral"
+      }
+    },
+    {
+      "id": "U04",
+      "label": "neutral",
+      "predictions": {
+        "vader": "neutral",
+        "support_offline": "neutral",
+        "roberta_onnx": "neutral"
+      }
+    },
+    {
+      "id": "U05",
+      "label": "neutral",
+      "predictions": {
+        "vader": "negative",
+        "support_offline": "negative",
+        "roberta_onnx": "neutral"
+      }
+    },
+    {
+      "id": "U06",
+      "label": "neutral",
+      "predictions": {
+        "vader": "neutral",
+        "support_offline": "neutral",
+        "roberta_onnx": "neutral"
+      }
+    },
+    {
+      "id": "U07",
+      "label": "neutral",
+      "predictions": {
+        "vader": "neutral",
+        "support_offline": "neutral",
+        "roberta_onnx": "neutral"
+      }
+    },
+    {
+      "id": "U08",
+      "label": "neutral",
+      "predictions": {
+        "vader": "neutral",
+        "support_offline": "neutral",
+        "roberta_onnx": "neutral"
+      }
+    },
+    {
+      "id": "U09",
+      "label": "neutral",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "neutral"
+      }
+    },
+    {
+      "id": "U10",
+      "label": "neutral",
+      "predictions": {
+        "vader": "neutral",
+        "support_offline": "neutral",
+        "roberta_onnx": "neutral"
+      }
+    },
+    {
+      "id": "U11",
+      "label": "neutral",
+      "predictions": {
+        "vader": "neutral",
+        "support_offline": "neutral",
+        "roberta_onnx": "neutral"
+      }
+    },
+    {
+      "id": "U12",
+      "label": "neutral",
+      "predictions": {
+        "vader": "neutral",
+        "support_offline": "neutral",
+        "roberta_onnx": "neutral"
+      }
+    },
+    {
+      "id": "P01",
+      "label": "positive",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "positive"
+      }
+    },
+    {
+      "id": "P02",
+      "label": "positive",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "positive"
+      }
+    },
+    {
+      "id": "P03",
+      "label": "positive",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "positive"
+      }
+    },
+    {
+      "id": "P04",
+      "label": "positive",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "positive"
+      }
+    },
+    {
+      "id": "P05",
+      "label": "positive",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "positive"
+      }
+    },
+    {
+      "id": "P06",
+      "label": "positive",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "positive"
+      }
+    },
+    {
+      "id": "P07",
+      "label": "positive",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "positive"
+      }
+    },
+    {
+      "id": "P08",
+      "label": "positive",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "positive"
+      }
+    },
+    {
+      "id": "P09",
+      "label": "positive",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "positive"
+      }
+    },
+    {
+      "id": "P10",
+      "label": "positive",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "positive"
+      }
+    },
+    {
+      "id": "P11",
+      "label": "positive",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "positive"
+      }
+    },
+    {
+      "id": "P12",
+      "label": "positive",
+      "predictions": {
+        "vader": "positive",
+        "support_offline": "positive",
+        "roberta_onnx": "positive"
+      }
+    }
+  ]
+}

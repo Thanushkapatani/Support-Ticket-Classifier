@@ -12,11 +12,13 @@ from .classifier import strip_markup_and_urls
 
 MODEL_REPOSITORY = "Xenova/twitter-roberta-base-sentiment-latest"
 MODEL_FILE = "onnx/model_quantized.onnx"
+MODEL_REVISION = "f3ec4d0925f90c3ca7ee7814f52d6ee7cf180445"
+MODEL_METADATA = "sentiment-model.json"
 _LABELS = {"negative", "neutral", "positive"}
 logger = logging.getLogger(__name__)
 
 
-def download_sentiment_model(directory: Path, revision: str = "main") -> dict:
+def download_sentiment_model(directory: Path, revision: str = MODEL_REVISION) -> dict:
     """Explicit setup action. Serving tickets does not download model files."""
     try:
         from huggingface_hub import snapshot_download
@@ -30,7 +32,9 @@ def download_sentiment_model(directory: Path, revision: str = "main") -> dict:
     except Exception as error:
         raise ValueError(f"Could not download the sentiment model ({type(error).__name__}).") from error
     load_transformer(directory.resolve())
-    return {"repository": MODEL_REPOSITORY, "revision": revision, "model_directory": str(directory)}
+    metadata = {"repository": MODEL_REPOSITORY, "revision": revision}
+    (directory / MODEL_METADATA).write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+    return {**metadata, "model_directory": str(directory)}
 
 
 class TransformerSentiment:

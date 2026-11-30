@@ -67,8 +67,7 @@ jobs:
         run: python -m pip install '.[sentiment]'
       - name: Download and evaluate the pretrained model
         run: |
-          revision=$(python -c 'from huggingface_hub import model_info; from support_ticket_classifier.sentiment_model import MODEL_REPOSITORY; print(model_info(MODEL_REPOSITORY).sha)')
-          printf 'Model revision: %s\n' "$revision"
-          ticket-classifier install-sentiment --directory artifacts/sentiment --revision "$revision"
+          ticket-classifier install-sentiment --directory artifacts/sentiment
           ticket-classifier evaluate-sentiment data/evaluation/support_sentiment.csv --model-dir artifacts/sentiment > sentiment-results.json
           python -c 'import json; r=json.load(open("sentiment-results.json")); print("SENTIMENT_RESULT=" + json.dumps(r, separators=(",",":")))'
+          TICKET_SENTIMENT_MODEL_DIR=artifacts/sentiment python -c 'from support_ticket_classifier.triage import assess_sentiment; r=assess_sentiment("I was charged twice and have had no response for three days. Please help urgently. Thank you."); assert (r["method"], r["label"]) == ("roberta_onnx", "negative"), r'

@@ -14,6 +14,15 @@ Retrieval combines text similarity with predicted category. A specific, unresolv
 
 The comparison runs raw VADER, the new offline support fallback, and the raw pretrained CardiffNLP RoBERTa model exported by Xenova. The offline fallback preserves VADER's numeric score and can override the label when an explicit unresolved payment or delay makes the score misleading. The application uses the same narrow context check if the optional transformer misreads such a complaint. Raw transformer results evaluate the model itself. The transformer is pretrained on social-media sentiment data, and it may misread support terminology or sarcasm.
 
+
+| Method | Correct cases | Accuracy | Macro F1 |
+| --- | ---: | ---: | ---: |
+| Raw VADER | 26/36 | 72.2% | 0.713 |
+| Offline VADER with support context | 31/36 | 86.1% | 0.861 |
+| Pretrained RoBERTa, quantized ONNX | 36/36 | 100% | 1.000 |
+
+Both improved paths classified N01 as Negative. The fallback still missed two negative and three neutral cases, so the optional transformer gives a useful comparison for mixed or indirect wording. RoBERTa's 36/36 result is limited to this small, hand-labeled development set. A fresh evaluation using independently labeled customer tickets is required before estimating generalization. [Per-case results, model revision, and confusion matrices](triage/support-sentiment-evaluation.json) · [Evaluation run](https://github.com/Thanushkapatani/Support-Ticket-Classifier/actions/runs/46375761235)
+
 ## Run locally
 
 The default application needs no additional model or download. Use the optional dependencies to enable locally run RoBERTa.

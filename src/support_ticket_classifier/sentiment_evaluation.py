@@ -1,11 +1,12 @@
 """Compare tone models on a separate, hand-labeled set of support examples."""
 
 import csv
+import json
 from hashlib import sha256
 from pathlib import Path
 
 from .benchmark import classification_scores
-from .sentiment_model import MODEL_FILE, MODEL_REPOSITORY, load_transformer
+from .sentiment_model import MODEL_FILE, MODEL_METADATA, MODEL_REPOSITORY, load_transformer
 from .triage import assess_offline_sentiment, assess_vader
 
 _LABELS = ["negative", "neutral", "positive"]
@@ -36,6 +37,11 @@ def evaluate_sentiment(dataset: Path, model_directory: Path | None = None) -> di
             for chunk in iter(lambda: weights.read(1024 * 1024), b""):
                 fingerprint.update(chunk)
         model = {"repository": MODEL_REPOSITORY, "onnx_sha256": fingerprint.hexdigest()}
+        receipt = model_directory / MODEL_METADATA
+        if receipt.is_file():
+            metadata = json.loads(receipt.read_text(encoding="utf-8"))
+            if metadata.get("repository") == MODEL_REPOSITORY and isinstance(metadata.get("revision"), str):
+                model["revision"] = metadata["revision"]
 
     predictions = {
         name: [predict(row["text"])["label"] for row in rows]

@@ -19,7 +19,7 @@ from .quality import prepare_quality
 from .resolution import resolve_ticket
 from .routing import RoutingRules
 from .sentiment_evaluation import evaluate_sentiment
-from .sentiment_model import download_sentiment_model
+from .sentiment_model import MODEL_REVISION, download_sentiment_model
 from .triage import IMPACTS, AnalysisThresholds, PriorityContext, analyze_ticket
 from .triage_evaluation import audit_triage, evaluate_reviewed_priority
 from .workbook import audit_workbook, read_workbook
@@ -98,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
 
     sentiment_install = commands.add_parser("install-sentiment", help="Download the optional local RoBERTa model")
     sentiment_install.add_argument("--directory", type=Path, required=True)
-    sentiment_install.add_argument("--revision", default="main")
+    sentiment_install.add_argument("--revision", default=MODEL_REVISION)
     sentiment_evaluation = commands.add_parser("evaluate-sentiment", help="Compare tone labels on reviewed cases")
     sentiment_evaluation.add_argument("dataset", type=Path)
     sentiment_evaluation.add_argument("--model-dir", type=Path)

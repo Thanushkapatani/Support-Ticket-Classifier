@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import joblib
 import pandas as pd
@@ -65,6 +66,10 @@ class PriorityTest(unittest.TestCase):
             {item["indicator"] for item in result["indicators"]},
             {"duplicate_payment", "prolonged_response_delay", "urgency_language"},
         )
+        requesting_fix = assess_priority(
+            "I was charged twice and have had no response for three days. Please get this resolved urgently."
+        )
+        self.assertEqual(requesting_fix["level"], "high")
         for sample in (
             "This is urgent!",
             "I was billed twice.",
@@ -126,6 +131,13 @@ class SentimentTest(unittest.TestCase):
             assess_sentiment("You reversed the duplicate charge. Everything now looks correct. Thank you!")["label"],
             "positive",
         )
+
+    def test_unavailable_optional_model_explains_offline_fallback(self):
+        with patch("support_ticket_classifier.triage.configured_sentiment", return_value=(None, True)):
+            result = assess_sentiment("I still have no response after three days. Thank you.")
+        self.assertEqual(result["label"], "negative")
+        self.assertEqual(result["method"], "vader_support")
+        self.assertTrue(any("transformer was unavailable" in reason for reason in result["review_reasons"]))
 
     def test_thresholds_and_mixed_language_can_request_review(self):
         thresholds = AnalysisThresholds(sentiment_positive=0.45, sentiment_review_margin=0.02)

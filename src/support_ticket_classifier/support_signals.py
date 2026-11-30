@@ -12,8 +12,8 @@ _DUPLICATE = re.compile(
     r"|(?:two|2) (?:identical |pending )?(?:charges|payments|transactions|debits) "
     r"(?:for (?:the )?same|on (?:the )?same))\b"
 )
-_HYPOTHETICAL = re.compile(
-    r"\b(?:if|in case|what happens when|how to prevent|avoid|no|not|never|without)\b"
+_REQUESTING_RESOLUTION = re.compile(
+    r"\b(?:please|need|want|must|should|might|if|hope|thought|said|no|not|never|will|without)\b"
 )
 _RESOLVED = re.compile(
     r"\b(?:resolved|fixed|sorted|working again|(?:charge|payment|debit) (?:was |has been )?reversed"
@@ -57,7 +57,7 @@ def has_resolution(text: str) -> bool:
     normalized = _normalized(text)
     # A negated resolution or an explicit ongoing symptom keeps the case open.
     completed = any(
-        not _HYPOTHETICAL.search(" ".join(normalized[:match.start()].split()[-3:]))
+        not _REQUESTING_RESOLUTION.search(" ".join(normalized[:match.start()].split()[-5:]))
         for match in _RESOLVED.finditer(normalized)
     )
     return completed and not _STILL_BROKEN.search(normalized)
