@@ -8,6 +8,8 @@ from functools import lru_cache
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 from .classifier import predict, strip_markup_and_urls
+from .sentiment_model import configured_sentiment
+from .support_signals import reported_duplicate_payment, response_delay_hours
 
 PRIORITIES = ("low", "medium", "high", "critical")
 IMPACTS = ("unknown", "single_user", "team", "widespread")
@@ -19,6 +21,7 @@ class AnalysisThresholds:
     priority_high: int = 4
     priority_critical: int = 7
     urgent_deadline_hours: float = 4.0
+    prolonged_delay_hours: float = 48.0
     category_review_below: float = 0.55
     sentiment_negative: float = -0.05
     sentiment_positive: float = 0.05
@@ -32,8 +35,8 @@ class AnalysisThresholds:
         for name, value in vars(self).items():
             if type(value) not in (float, int) or not math.isfinite(value):
                 raise ValueError(f"{name} must be a finite number.")
-        if self.urgent_deadline_hours <= 0:
-            raise ValueError("urgent_deadline_hours must be positive.")
+        if self.urgent_deadline_hours <= 0 or self.prolonged_delay_hours <= 0:
+            raise ValueError("Urgent deadline and prolonged delay thresholds must be positive.")
         if not -1 <= self.sentiment_negative < 0 < self.sentiment_positive <= 1:
             raise ValueError("Sentiment thresholds must straddle zero within [-1, 1].")
         for name in ("category_review_below", "sentiment_review_margin", "mixed_sentiment_min"):
@@ -91,7 +94,7 @@ _PATTERNS = {
         r"(?:customer|sensitive) data (?:(?:is|was|has been) )?(?:exposed|leaked))\b"
     ),
     "potential_security": r"\b(?:suspected (?:data breach|security incident)|possible data exposure|data loss)\b",
-    "urgency": r"\b(?:urgent|asap|immediately|critical|time-sensitive|deadline today)\b",
+    "urgency": r"\b(?:urgent(?:ly)?|asap|immediately|critical|time-sensitive|deadline today|as soon as possible|right away)\b",
     "routine": (
         r"\b(?:feature request|nice to have|how (?:do|can) (?:i|we)"
         r"|documentation request|cosmetic issue|general question|no rush)\b"
@@ -153,6 +156,11 @@ def assess_priority(
 
     if context.deadline_hours is not None and context.deadline_hours <= thresholds.urgent_deadline_hours:
         add("deadline", 2, "context", f"Intake context reports a deadline within {thresholds.urgent_deadline_hours:g} hours.")
+    if reported_duplicate_payment(text):
+        add("duplicate_payment", 2, "text", "The ticket reports a duplicate charge or payment.")
+    delay = response_delay_hours(text)
+    if delay >= thresholds.prolonged_delay_hours:
+        add("prolonged_response_delay", 2, "text", f"The ticket reports about {delay:g} hours without a response.")
     if mentions["urgency"]:
         add("urgency_language", 1, "text", "The ticket uses urgency language. This is a weak indicator on its own.")
     if mentions["routine"]:
@@ -187,7 +195,7 @@ def assess_priority(
     return {
         "level": level,
         "score": score,
-        "method": "urgency_rules_v1",
+        "method": "urgency_rules_v2",
         "explanation": explanation,
         "indicators": evidence,
         "review_reasons": review,
@@ -199,7 +207,7 @@ def _sentiment_analyzer() -> SentimentIntensityAnalyzer:
     return SentimentIntensityAnalyzer()
 
 
-def assess_sentiment(text: str, thresholds: AnalysisThresholds = _DEFAULT_THRESHOLDS) -> dict:
+def assess_vader(text: str, thresholds: AnalysisThresholds = _DEFAULT_THRESHOLDS) -> dict:
     """Score English tone using VADER's published lexicon and rules."""
     raw = _sentiment_analyzer().polarity_scores(strip_markup_and_urls(text))
     score = raw["compound"]
@@ -224,6 +232,37 @@ def assess_sentiment(text: str, thresholds: AnalysisThresholds = _DEFAULT_THRESH
         "explanation": f"VADER's compound score {score:g} {relation}.",
         "review_reasons": review,
     }
+
+
+def _complaint_tone(result: dict, text: str, thresholds: AnalysisThresholds, score_source: str) -> dict:
+    """Guard explicit unresolved billing impact without rewriting the model score."""
+    if result["label"] != "negative" and (
+        reported_duplicate_payment(text) or response_delay_hours(text) >= thresholds.prolonged_delay_hours
+    ):
+        result["label"] = "negative"
+        result["explanation"] = (
+            "The wording reports an unresolved duplicate payment or prolonged wait. "
+            f"The tone label reflects that complaint. The numeric score is raw {score_source} tone."
+        )
+        result["review_reasons"].append(f"Complaint context and {score_source}'s numeric tone score differed.")
+    return result
+
+
+def assess_offline_sentiment(text: str, thresholds: AnalysisThresholds = _DEFAULT_THRESHOLDS) -> dict:
+    result = assess_vader(text, thresholds)
+    result["method"] = "vader_support"
+    return _complaint_tone(result, text, thresholds, "VADER")
+
+
+def assess_sentiment(text: str, thresholds: AnalysisThresholds = _DEFAULT_THRESHOLDS) -> dict:
+    result, unavailable = configured_sentiment(text)
+    if result is None:
+        result = assess_offline_sentiment(text, thresholds)
+        if unavailable:
+            result["review_reasons"].append("The configured transformer was unavailable. Offline tone was used.")
+    else:
+        result = _complaint_tone(result, text, thresholds, "RoBERTa")
+    return result
 
 
 def analyze_ticket(

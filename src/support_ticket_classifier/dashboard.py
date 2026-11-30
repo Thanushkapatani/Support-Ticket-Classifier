@@ -141,7 +141,8 @@ def _show_analysis(result: dict):
         ("Category", analysis["category"]["label"]),
         ("Priority", priority["level"].title()),
         ("Sentiment", sentiment["label"].title()),
-        ("VADER tone score", f"{sentiment['scores']['compound']:+.3f}"),
+        ("Raw VADER score" if sentiment["method"].startswith("vader") else "Transformer tone score",
+         f"{sentiment['scores']['compound']:+.3f}"),
     ], 4)
     left, right = st.columns(2)
     with left:

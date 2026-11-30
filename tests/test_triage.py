@@ -17,6 +17,7 @@ from support_ticket_classifier.triage import (
     analyze_ticket,
     assess_priority,
     assess_sentiment,
+    assess_vader,
 )
 from support_ticket_classifier.triage_evaluation import audit_triage, evaluate_reviewed_priority
 from support_ticket_classifier.workbook import BODY, CATEGORY
@@ -56,6 +57,24 @@ class PriorityTest(unittest.TestCase):
         self.assertEqual(result["level"], "high")
         self.assertTrue(result["review_reasons"])
 
+    def test_duplicate_payment_with_elapsed_nonresponse_is_high_but_not_critical(self):
+        text = "Three days with no response after I paid twice. Please help urgently. Thank you."
+        result = assess_priority(text)
+        self.assertEqual(result["level"], "high")
+        self.assertEqual(
+            {item["indicator"] for item in result["indicators"]},
+            {"duplicate_payment", "prolonged_response_delay", "urgency_language"},
+        )
+        for sample in (
+            "This is urgent!",
+            "I was billed twice.",
+            "I am still waiting for a response after three days.",
+            "What happens if my card is charged twice?",
+            "I was charged twice, but you reversed the duplicate charge. Thank you!",
+        ):
+            with self.subTest(sample=sample):
+                self.assertNotIn(assess_priority(sample)["level"], {"high", "critical"})
+
     def test_intake_context_and_custom_cutoffs(self):
         text = "The platform is down for all customers."
         conflicting = assess_priority(text, PriorityContext(impact="single_user"))
@@ -92,6 +111,21 @@ class SentimentTest(unittest.TestCase):
                 self.assertLessEqual(result["scores"]["compound"], 1)
                 self.assertAlmostEqual(sum(result["scores"][key] for key in ("negative", "neutral", "positive")),
                                        1, places=2)
+
+    def test_courtesy_does_not_turn_an_unresolved_billing_complaint_positive(self):
+        text = (
+            "I was charged twice for the same payment and have had no response for three days. "
+            "Please help urgently. Thank you."
+        )
+        baseline = assess_vader(text)
+        improved = assess_sentiment(text)
+        self.assertEqual(baseline["label"], "positive")
+        self.assertEqual(improved["label"], "negative")
+        self.assertEqual(improved["scores"], baseline["scores"])
+        self.assertEqual(
+            assess_sentiment("You reversed the duplicate charge. Everything now looks correct. Thank you!")["label"],
+            "positive",
+        )
 
     def test_thresholds_and_mixed_language_can_request_review(self):
         thresholds = AnalysisThresholds(sentiment_positive=0.45, sentiment_review_margin=0.02)

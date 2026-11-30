@@ -35,24 +35,41 @@ class RoutingRules:
         return cls(departments, *queues, frozenset(priorities) | {"critical"})
 
 
-def recommend_route(analysis: dict, has_knowledge: bool, rules: RoutingRules) -> dict:
+def recommend_route(
+    analysis: dict,
+    has_knowledge: bool,
+    rules: RoutingRules,
+    *,
+    knowledge_category: str | None = None,
+    conflicting_knowledge: bool = False,
+) -> dict:
     category = analysis["category"]["label"]
     priority = analysis["priority"]["level"]
-    department = rules.departments.get(category)
+    department = rules.departments.get(knowledge_category or category)
     reasons = []
-    review = False
+    category_uncertain = bool(analysis["human_review"]["reasons"]["category"])
+    disagreement = knowledge_category is not None and knowledge_category != category
+    if knowledge_category and (disagreement or category_uncertain):
+        reasons.append(f"The ticket text directly supports {knowledge_category} knowledge.")
     if department:
-        reasons.append(f"The category {category} maps to {department}.")
+        reasons.append(f"The topic {knowledge_category or category} maps to {department}.")
     else:
-        reasons.append("The category has no configured department.")
-        review = True
-    if analysis["human_review"]["reasons"]["category"]:
+        reasons.append("The topic has no configured department.")
+    if category_uncertain:
         reasons.append("The category prediction is ambiguous and needs confirmation.")
-        review = True
+    if disagreement:
+        reasons.append("Direct knowledge evidence differs from the predicted category.")
     if not has_knowledge:
-        reasons.append("The ticket body has no qualifying knowledge article for this category.")
-        review = True
-    draft_eligible = not review and priority != "critical"
+        reasons.append("The ticket body has no qualifying knowledge article.")
+    if conflicting_knowledge:
+        reasons.append("The ticket text strongly matches more than one knowledge topic.")
+    review = bool(not department or not has_knowledge or conflicting_knowledge or category_uncertain or disagreement)
+    draft_eligible = bool(
+        department and has_knowledge and not conflicting_knowledge and priority != "critical"
+        and (not category_uncertain or knowledge_category is not None)
+    )
+    if draft_eligible and (category_uncertain or disagreement):
+        reasons.append("Direct ticket evidence supports an offline draft for human approval.")
     if analysis["human_review"]["reasons"]["priority"]:
         reasons.append("The urgency assessment needs human confirmation.")
         review = True

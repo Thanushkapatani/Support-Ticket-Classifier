@@ -5,6 +5,7 @@
     "category": "Billing & Payments",
     "status": "demonstration",
     "keywords": ["invoice", "billing", "charged twice", "duplicate charge", "refund", "payment", "receipt"],
+    "strong_keywords": ["duplicate payment", "duplicate charge", "paid twice", "billed twice", "charged twice", "duplicate debit", "payment taken twice"],
     "customer_intro": "I can help gather the details needed to review the billing issue.",
     "agent_note": "Compare the report with an authorized billing record before discussing charges, credits, or refunds.",
     "steps": {

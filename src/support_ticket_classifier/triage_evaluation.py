@@ -7,7 +7,7 @@ import pandas as pd
 
 from .benchmark import classification_scores
 from .classifier import strip_markup_and_urls
-from .triage import PRIORITIES, AnalysisThresholds, PriorityContext, assess_priority, assess_sentiment
+from .triage import PRIORITIES, AnalysisThresholds, PriorityContext, assess_offline_sentiment, assess_priority
 from .workbook import BODY, audit_workbook, normalize_template
 
 
@@ -33,7 +33,7 @@ def audit_triage(tickets: pd.DataFrame, thresholds: AnalysisThresholds) -> dict:
     review_counts = Counter()
     for text, frequency in valid_text.value_counts().items():
         priority = assess_priority(text, thresholds=thresholds)
-        sentiment = assess_sentiment(text, thresholds=thresholds)
+        sentiment = assess_offline_sentiment(text, thresholds=thresholds)
         priority_counts[priority["level"]] += int(frequency)
         sentiment_counts[sentiment["label"]] += int(frequency)
         review_counts["priority"] += int(frequency) if priority["review_reasons"] else 0
@@ -123,7 +123,7 @@ def evaluate_reviewed_priority(path: Path, thresholds: AnalysisThresholds) -> di
     scores["per_priority"] = scores.pop("per_category")
     return {
         "source": path.name,
-        "method": "urgency_rules_v1",
+        "method": "urgency_rules_v2",
         "reviewed_records": len(actual),
         "excluded_unreviewed_records": len(rows) - len(actual),
         "rule_review_recommendations": review_count,

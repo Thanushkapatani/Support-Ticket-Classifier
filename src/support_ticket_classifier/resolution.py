@@ -65,7 +65,15 @@ def analyze_and_route(
     """Share the same review and department decisions across application entry points."""
     analysis = analyze_ticket(model, text, context, thresholds)
     matches = knowledge.retrieve(text, analysis["category"]["label"], minimum_knowledge_score)
-    return analysis, recommend_route(analysis, bool(matches), routing_rules), matches
+    strong_categories = {
+        article.category for article, _ in matches if knowledge.has_strong_evidence(text, article)
+    }
+    route = recommend_route(
+        analysis, bool(matches), routing_rules,
+        knowledge_category=next(iter(strong_categories)) if len(strong_categories) == 1 else None,
+        conflicting_knowledge=len(strong_categories) > 1,
+    )
+    return analysis, route, matches
 
 
 def resolve_ticket(
@@ -98,7 +106,11 @@ def resolve_ticket(
         article = matches[0][0]
         steps = list(article.steps)[:3]
         draft["status"] = "offline_draft"
-        if provider_factory is not None:
+        llm_eligible = (
+            not analysis["human_review"]["reasons"]["category"]
+            and article.category == analysis["category"]["label"]
+        )
+        if provider_factory is not None and llm_eligible:
             try:
                 content = provider_factory().generate(_messages(text, analysis, matches))
             except ProviderError as error:
@@ -119,6 +131,8 @@ def resolve_ticket(
         draft["customer_response"] = "\n\n".join((article.customer_intro, "\n".join(f"- {step}" for step in step_text)))
         draft["troubleshooting_steps"] = step_text
         draft["internal_agent_notes"] = [article.agent_note]
+        if not llm_eligible:
+            draft["internal_agent_notes"].append("Confirm the topic and supporting article before using this offline draft.")
         if article.status == "demonstration":
             draft["internal_agent_notes"].append("Demonstration guidance. Verify it against the organization's approved policy before use.")
         draft["supporting_knowledge_references"] = [ref for ref in refs if ref["article_id"] == article.id]

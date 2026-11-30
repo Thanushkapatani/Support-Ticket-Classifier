@@ -49,3 +49,26 @@ jobs:
         run: "$VENV_PYTHON -m unittest discover -s tests -v"
       - name: Run both applications from the installed launcher
         run: "$VENV_PYTHON tests/smoke_startup.py"
+
+  sentiment:
+    name: Pretrained sentiment comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HF_HUB_DISABLE_XET: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+      - name: Install optional local sentiment dependencies
+        run: python -m pip install '.[sentiment]'
+      - name: Download and evaluate the pretrained model
+        run: |
+          revision=$(python -c 'from huggingface_hub import model_info; from support_ticket_classifier.sentiment_model import MODEL_REPOSITORY; print(model_info(MODEL_REPOSITORY).sha)')
+          printf 'Model revision: %s\n' "$revision"
+          ticket-classifier install-sentiment --directory artifacts/sentiment --revision "$revision"
+          ticket-classifier evaluate-sentiment data/evaluation/support_sentiment.csv --model-dir artifacts/sentiment > sentiment-results.json
+          python -c 'import json; r=json.load(open("sentiment-results.json")); print("SENTIMENT_RESULT=" + json.dumps(r, separators=(",",":")))'

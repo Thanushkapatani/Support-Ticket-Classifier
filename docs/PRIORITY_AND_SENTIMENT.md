@@ -28,6 +28,8 @@ The rules add points from signals available at intake. Each signal records its s
 | Confirmed security incident supplied at intake | 7 |
 | Reported potential security incident or data loss | 4 |
 | Intake deadline within four hours | 2 |
+| Reported duplicate charge or payment | 2 |
+| Reported nonresponse for at least 48 hours | 2 |
 | Urgency wording such as “ASAP” | 1 |
 | Routine request or single-user scope | 0 |
 
@@ -37,9 +39,9 @@ Supply verified intake context with `--impact` (`unknown`, `single_user`, `team`
 
 ## How sentiment and confidence work
 
-VADER uses a published English sentiment dictionary plus rules for emphasis, including negation, punctuation, and capitalization. The pipeline strips markup and URLs while preserving those cues. The compound score summarizes tone on a scale from −1 to +1. The positive, neutral, and negative component scores describe the mix of language. They describe tone rather than prediction confidence. [VADER documentation](https://github.com/cjhutto/vaderSentiment)
+The default offline analyzer uses VADER with an explicit context check for unresolved duplicate payments or prolonged waits. VADER uses a published English sentiment dictionary plus rules for emphasis, including negation, punctuation, and capitalization. The pipeline strips markup and URLs while preserving those cues. The compound score summarizes tone on a scale from −1 to +1. The positive, neutral, and negative component scores describe the mix of language. They describe tone rather than prediction confidence. [VADER documentation](https://github.com/cjhutto/vaderSentiment)
 
-The default compound cutoffs are −0.05 and +0.05. Scores in between are neutral, and equality meets the corresponding polarity cutoff. Scores near a boundary or with both positive and negative signals can ask for review. VADER was designed for general English social text, and technical jargon, sarcasm, and non-English text can affect its results. A ticket can be critical and written in a neutral tone. Sentiment therefore has no effect on urgency.
+The default compound cutoffs are −0.05 and +0.05. Scores in between are neutral, and equality meets the corresponding polarity cutoff. Scores near a boundary or with both positive and negative signals can ask for review. VADER was designed for general English social text, and technical jargon, sarcasm, and non-English text can affect its results. A ticket can be critical and written in a neutral tone. Sentiment therefore has no effect on urgency. The optional local RoBERTa model and separate sentiment comparison are documented in the acceptance review. [Support acceptance review](SUPPORT_UAT.md)
 
 The category component reuses the trained TF-IDF model. Some models provide a raw category probability. The JSON exposes it as `uncalibrated_model_probability` when supported and when the body matches the model vocabulary. `confidence` is null because the available validation cannot establish category probability calibration. A configurable cutoff on the raw number is a heuristic for requesting review. Models without probability output and tickets with zero recognized features also request review.
 

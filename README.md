@@ -39,6 +39,10 @@ ticket-classifier resolve --model category.joblib "Can you help us set up email-
 
 The CLI also accepts a UTF-8 CSV with `text` and `category` columns for a duplicate-aware grouped holdout. Use the workbook commands to reproduce the grouped evaluation.
 
+## Customer ticket review cases
+
+The dashboard works offline without model downloads. For an optional local pretrained sentiment model, install the `sentiment` extra and follow the setup instructions. The separate evaluation set contains 36 hand-labeled support scenarios with an annotation note for each label. [Ticket acceptance cases and sentiment evaluation](docs/SUPPORT_UAT.md)
+
 ## Findings
 
 - The 500 workbook rows contain 174 distinct exact bodies, 44 normalized templates, and 43 validation groups. One pair shares a long phrase across two categories. Both labels were preserved and flagged for review. Exact bodies disagree on priority in 43 groups and sentiment in 45. [Quality report and charts](docs/DATA_QUALITY_AND_OPTIMIZATION.md)

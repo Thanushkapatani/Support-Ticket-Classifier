@@ -216,6 +216,33 @@ class ResolutionTest(unittest.TestCase):
                 self.assertIsNone(result["resolution"]["customer_response"])
         factory.assert_not_called()
 
+    def test_direct_billing_evidence_allows_cited_offline_draft_when_category_is_uncertain(self):
+        model = text_pipeline(LogisticRegression()).fit(
+            ["technical error dash app", "app crash export error",
+             "outage latency service downtime", "service fails for all users"],
+            ["Technical Bug"] * 2 + ["Performance & Downtime"] * 2,
+        )
+        text = (
+            "I was charged twice for the same payment and have had no response for three days. "
+            "Please help urgently. Thank you."
+        )
+        provider = Mock()
+        result = resolve_ticket(
+            model, text, self.kb, self.routing,
+            thresholds=AnalysisThresholds(category_review_below=1), provider_factory=provider,
+        )
+        self.assertNotEqual(result["analysis"]["category"]["label"], "Billing & Payments")
+        self.assertEqual(result["analysis"]["priority"]["level"], "high")
+        self.assertEqual(result["routing"]["suggested_department"], "Billing Support")
+        self.assertEqual(result["routing"]["recommended_queue"], "Manual Triage")
+        self.assertTrue(result["resolution"]["human_review_required"])
+        self.assertEqual(result["resolution"]["status"], "offline_draft")
+        self.assertEqual(
+            result["resolution"]["supporting_knowledge_references"][0]["article_id"], "DEMO-BILLING-01",
+        )
+        self.assertNotIn("refund", result["resolution"]["customer_response"].lower())
+        provider.assert_not_called()
+
     def test_routing_config_controls_department_and_priority_review(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "routing.json"

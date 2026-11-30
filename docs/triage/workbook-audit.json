@@ -101,6 +101,7 @@
     "priority_high": 4,
     "priority_critical": 7,
     "urgent_deadline_hours": 4.0,
+    "prolonged_delay_hours": 48.0,
     "category_review_below": 0.55,
     "sentiment_negative": -0.05,
     "sentiment_positive": 0.05,
